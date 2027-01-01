@@ -84,6 +84,13 @@
   .term-line:hover{border-color:var(--green)}
   .term-line .prompt{color:var(--green);font-weight:700}
   .term-line .kw{color:#c792ea}.term-line .str{color:var(--yellow)}
+  /* Tradução sempre logo abaixo do inglês */
+  .term-tr{display:block;margin-top:6px;font-family:"Nunito",sans-serif;color:var(--muted);font-weight:700;font-size:.9rem}
+  .tr-line{
+    display:block;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(167,182,214,.35);
+    font-family:"Nunito",sans-serif;color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.45;
+  }
+  .tr-label{color:#7be8ae;font-weight:900}
   .spk{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
   .spk svg{width:19px;height:19px;fill:var(--blue)}
   .hero .hint{margin-top:12px;font-size:.88rem;color:var(--faint);font-weight:700}
@@ -162,8 +169,9 @@
   .vcard .word-row{display:flex;align-items:flex-start;gap:10px}
   .vcard .word{font-size:1.28rem;font-weight:900;line-height:1.2;text-align:left;padding:2px 0}
   .vcard .word:hover{color:var(--blue)}
-  .vcard .phon{color:var(--yellow);font-weight:800;font-size:.92rem}
-  .vcard .pt{color:var(--muted);font-weight:800}
+  .vcard .phon{color:var(--yellow);font-weight:800;font-size:.88rem;margin-top:2px}
+  /* Tradução colada logo abaixo da palavra/frase em inglês */
+  .vcard .pt{color:#7be8ae;font-weight:900;font-size:1.02rem;line-height:1.35;margin-top:2px}
   .listen-row{display:flex;gap:8px;flex-wrap:wrap}
   .listen{
     display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
@@ -230,9 +238,12 @@
   .tray .placeholder{color:var(--faint);font-weight:800;padding:10px 4px}
   .bank{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
   .token{
-    padding:11px 16px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);
-    border-bottom:4px solid #0a0f1d;font-weight:900;font-size:1rem;min-height:48px;
+    padding:9px 16px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);
+    border-bottom:4px solid #0a0f1d;font-weight:900;font-size:1rem;min-height:52px;
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;
   }
+  .token-pt{font-size:.68rem;color:var(--muted);font-weight:800}
+  .token.in-tray .token-pt{color:#bcd7ff}
   .token:hover{border-color:var(--blue)}
   .token.used{opacity:.28;pointer-events:none}
   .token.in-tray{background:rgba(58,160,255,.16);border-color:var(--blue)}
@@ -368,7 +379,8 @@
         <h1>Do <span class="hl">print("hello")</span> à daily em inglês.</h1>
         <p>Cinco fases, do básico (A1) ao avançado (C1), só com o inglês que você usa de verdade: Python, Pandas, SQL, erros de terminal, dashboards e reuniões. Toque em qualquer palavra ou frase para ouvir a pronúncia.</p>
         <button type="button" class="term-line" aria-label="Ouvir em inglês: Hello, data world" data-say="Hello, data world! Let's learn technical English.">
-          <span><span class="prompt">&gt;&gt;&gt;</span> greeting = <span class="str">"Hello, data world!"</span></span>
+          <span><span class="prompt">&gt;&gt;&gt;</span> greeting = <span class="str">"Hello, data world!"</span>
+            <span class="term-tr"><span class="tr-label">Tradução:</span> Olá, mundo dos dados! Vamos aprender inglês técnico.</span></span>
           <span class="spk" style="margin-left:auto" aria-hidden="true"></span>
         </button>
         <p class="hint">Regra do jogo: termine uma fase com pelo menos 70% de acertos para desbloquear a próxima. Você tem 3 corações por fase.</p>
@@ -411,7 +423,7 @@
       <ul>
         <li><strong>Ouvir:</strong> toque no ícone de alto-falante, na palavra em inglês, na frase de exemplo ou no bloco de código. A voz é a do próprio aparelho (inglês americano, en-US).</li>
         <li><strong>Velocidade:</strong> alterne entre 1.0x (normal) e 0.75x (lento) na barra do topo, ou use o botão “Lento” em cada card.</li>
-        <li><strong>Estudar antes de jogar:</strong> ao abrir uma fase você vê os cards com pronúncia simplificada, tradução e exemplo real. Depois toque em “Começar o desafio”.</li>
+        <li><strong>Estudar antes de jogar:</strong> ao abrir uma fase você vê os cards com a tradução logo abaixo de cada palavra em inglês, da frase de exemplo e do comentário do código, além da pronúncia simplificada. Depois toque em “Começar o desafio”. Nos desafios de escuta e de tradução, a tradução aparece no feedback depois da sua resposta, para não entregar a resposta antes.</li>
         <li><strong>Desafios:</strong> múltipla escolha, escuta (listening), construtor de frases, complete a frase, tradução reversa (português → inglês) e detetive de erros no código. Errar custa 1 coração; com 70% ou mais você avança.</li>
         <li><strong>Revisão inteligente:</strong> inspirada nos apps de repetição espaçada (Anki/LibreLingo). Cada palavra sobe de caixa quando você acerta e volta para a primeira quando erra; as mais fracas reaparecem primeiro — e as que você marcar “ainda não sei” voltam ainda na mesma sessão.</li>
         <li><strong>Pares rápidos e pronúncia:</strong> dentro de cada fase, ligue palavra e tradução contra o relógio. Nos cards, o botão “Falar” ouve sua voz e confere a pronúncia (se o navegador permitir o microfone).</li>
@@ -745,6 +757,94 @@ var PHASES = [
 ];
 
 /* =====================================================================
+   TRADUÇÕES — sempre logo abaixo do inglês
+   Para cada palavra/frase: tradução da frase de exemplo e tradução do
+   comentário (ou da mensagem) do bloco de código. A tradução da palavra
+   em si já fica no vocabulário (terceiro campo) e aparece colada nela.
+   ===================================================================== */
+var TRANSLATIONS = {
+  /* Fase 1 — A1 */
+  "variable":   { examplePt:"Guardamos o preço em uma variável.", codePt:"variável do preço" },
+  "loop":       { examplePt:"O loop roda dez vezes.", codePt:"repetir dez vezes" },
+  "array":      { examplePt:"O NumPy usa arrays (vetores) para cálculos rápidos.", codePt:"vetor numérico" },
+  "list":       { examplePt:"Esta lista contém cinco nomes de produtos.", codePt:"lista de produtos" },
+  "dictionary": { examplePt:"Um dicionário guarda chaves e valores.", codePt:"dicionário do usuário" },
+  "input":      { examplePt:"A entrada vem do usuário.", codePt:"entrada do usuário" },
+  "output":     { examplePt:"Confira a saída no terminal.", codePt:"mostrar a saída" },
+  "string":     { examplePt:"Uma string é um texto entre aspas.", codePt:"texto (string)" },
+  "integer":    { examplePt:"Idade é um número inteiro, como trinta.", codePt:"número inteiro" },
+  "boolean":    { examplePt:"Um booleano é verdadeiro ou falso.", codePt:"marcador booleano" },
+  "debug":      { examplePt:"Preciso depurar esta função.", codePt:"depurar os dados" },
+  /* Fase 2 — A2 */
+  "dataframe":    { examplePt:"O dataframe tem mil linhas.", codePt:"carregar o dataframe" },
+  "column":       { examplePt:"Esta coluna mostra a receita.", codePt:"coluna da receita" },
+  "row":          { examplePt:"Cada linha é uma venda.", codePt:"primeira linha" },
+  "merge":        { examplePt:"Juntamos vendas com clientes.", codePt:"juntar as tabelas" },
+  "filter":       { examplePt:"Filtre apenas os pedidos pagos.", codePt:"filtrar pedidos pagos" },
+  "null value":   { examplePt:"Esta coluna tem valores nulos.", codePt:"contar os valores nulos" },
+  "missing data": { examplePt:"Precisamos tratar os dados faltantes.", codePt:"remover os dados faltantes" },
+  "query":        { examplePt:"Execute esta consulta no SQL Server.", codePt:"consulta de vendas" },
+  "dataset":      { examplePt:"O conjunto de dados vem do CRM.", codePt:"abrir o conjunto de dados" },
+  "index":        { examplePt:"Redefina o índice depois de filtrar.", codePt:"redefinir o índice" },
+  /* Fase 3 — B1 */
+  "SyntaxError":      { examplePt:"Um SyntaxError significa sintaxe inválida.", codePt:"Erro de sintaxe: sintaxe inválida — confira a linha acima" },
+  "KeyError":         { examplePt:"Erro de chave: a coluna não existe.", codePt:"Erro de chave: 'revenue' — coluna não encontrada" },
+  "IndentationError": { examplePt:"O Python é rigoroso com a indentação.", codePt:"Erro de indentação: recuo inesperado — corrija os espaços" },
+  "IndexError":       { examplePt:"Erro de índice: índice da lista fora do alcance.", codePt:"Erro de índice: índice da lista fora do alcance — a posição não existe" },
+  "commit":           { examplePt:"Faça commit das suas alterações com uma mensagem clara.", codePt:"“corrigir a consulta de receita” — salvar esta versão" },
+  "branch":           { examplePt:"Crie uma nova branch (ramificação) para esta funcionalidade.", codePt:"nova ramificação (funcionalidade/painel)" },
+  "pull request":     { examplePt:"Abra um pull request (pedido de revisão) para revisão.", codePt:"PR nº 12: adicionar gráfico de churn — pedido de revisão" },
+  "repository":       { examplePt:"O repositório está no GitHub.", codePt:"copiar o repositório" },
+  "deprecated":       { examplePt:"Esta função está obsoleta; use a nova.", codePt:"Aviso futuro: este método está obsoleto — use o método novo" },
+  /* Fase 4 — B2 */
+  "KPI":         { examplePt:"Nosso principal KPI é a receita mensal.", codePt:"indicador-chave de desempenho" },
+  "revenue":     { examplePt:"A receita cresceu dez por cento este mês.", codePt:"receita mensal" },
+  "churn rate":  { examplePt:"A taxa de churn caiu para dois por cento.", codePt:"taxa de churn (cancelamento)" },
+  "trend":       { examplePt:"A tendência está subindo.", codePt:"tendência da receita" },
+  "outlier":     { examplePt:"Este outlier (valor fora do padrão) distorce a média.", codePt:"encontrar valores fora do padrão" },
+  "insight":     { examplePt:"O principal insight é sobre o churn.", codePt:"insight: o churn aumenta depois das mudanças de preço" },
+  "stakeholder": { examplePt:"Compartilhe o dashboard com as partes interessadas.", codePt:"relatório para as partes interessadas: resumo semanal de vendas" },
+  "forecast":    { examplePt:"A previsão mostra crescimento no próximo trimestre.", codePt:"previsão de vendas" },
+  "pipeline":    { examplePt:"O pipeline roda toda noite.", codePt:"pipeline: extrair, transformar, carregar" },
+  "ETL":         { examplePt:"O ETL move dados para o armazém de dados (warehouse).", codePt:"tarefa de ETL concluída com sucesso" },
+  /* Fase 5 — C1 */
+  "Yesterday, I worked on the sales dashboard.":
+    { examplePt:"Ontem, trabalhei no dashboard de vendas e corrigi o gráfico de receita.", codePt:"atualização da daily: ontem, hoje, bloqueios" },
+  "Today, I will finish the ETL pipeline.":
+    { examplePt:"Hoje, vou terminar o pipeline de ETL e testar a saída.", codePt:"hoje: terminar e testar o pipeline" },
+  "I'm blocked by missing access to the database.":
+    { examplePt:"Estou bloqueado por falta de acesso, então preciso de ajuda da equipe de dados.", codePt:"bloqueio: acesso ao banco de dados pendente" },
+  "I built a dashboard that shows churn by region.":
+    { examplePt:"Construí um dashboard que mostra o churn por região e por plano.", codePt:"projeto: dashboard de churn por região" },
+  "The data comes from the CRM and from Excel files.":
+    { examplePt:"Os dados vêm do CRM, então primeiro eu os limpo com Python.", codePt:"fontes: CRM e arquivos Excel" },
+  "I cleaned the data using Python and Pandas.":
+    { examplePt:"Limpei os dados usando Python e Pandas, removendo duplicados.", codePt:"eu limpei os dados" },
+  "I found an insight about customer churn.":
+    { examplePt:"Encontrei um insight: o churn aumenta depois do primeiro aumento de preço.", codePt:"insight encontrado na análise de churn" },
+  "My strength is turning raw data into clear reports.":
+    { examplePt:"Meu ponto forte é transformar dados brutos em relatórios claros para gestores.", codePt:"ponto forte: dados brutos em relatórios claros" },
+  "I'm currently learning SQL and Power BI.":
+    { examplePt:"Atualmente estou aprendendo SQL e Power BI para crescer como analista de dados.", codePt:"aprendendo atualmente: SQL e Power BI" },
+  "Could you repeat the question, please?":
+    { examplePt:"Você poderia repetir a pergunta, por favor? Quero responder corretamente.", codePt:"frase de entrevista: repetir a pergunta" }
+};
+
+/* Tradução palavra a palavra dos blocos do construtor de frases */
+var TOKEN_PT = {
+  "the":"o/a", "a":"um/uma", "loop":"laço", "runs":"roda", "ten":"dez", "times":"vezes",
+  "we":"nós", "store":"guardamos", "price":"preço", "in":"em/numa", "variable":"variável",
+  "dataframe":"tabela de dados", "has":"tem", "one":"um", "thousand":"mil", "rows":"linhas",
+  "need":"precisamos", "to":"(antes do verbo)", "handle":"tratar", "missing":"faltantes", "data":"dados",
+  "column":"coluna", "does":"(auxiliar)", "not":"não", "exist":"existe",
+  "commit":"salve a versão", "your":"suas", "changes":"alterações", "with":"com", "clear":"clara", "message":"mensagem",
+  "revenue":"receita", "grew":"cresceu", "percent":"por cento", "this":"este", "month":"mês",
+  "pipeline":"fluxo de dados", "every":"toda", "night":"noite",
+  "yesterday":"ontem", "i":"eu", "worked":"trabalhei", "on":"no/em", "sales":"vendas", "dashboard":"painel",
+  "cleaned":"limpei", "using":"usando", "python":"linguagem", "and":"e", "pandas":"biblioteca"
+};
+
+/* =====================================================================
    VOZ (Text-to-Speech en-US) + SONS DE FEEDBACK
    ===================================================================== */
 var speed = 1.0; /* 1.0 normal | 0.75 lento — alternado na barra do topo */
@@ -1074,15 +1174,38 @@ function codeComment(code){
   }
   return code;
 }
+/* Linha de tradução que fica sempre logo abaixo do inglês */
+function translationLine(text){
+  if(!text) return "";
+  return '<span class="tr-line"><span class="tr-label">Tradução:</span> ' + esc(text) + '</span>';
+}
+function exampleButton(v, extraStyle){
+  var tr = TRANSLATIONS[v[0]] || {};
+  return '<button type="button" class="example" data-say="' + esc(v[3]) + '"' +
+    (extraStyle ? ' style="' + extraStyle + '"' : "") + '>' +
+    '<span class="tag">Exemplo real · toque para ouvir</span>' + esc(v[3]) +
+    translationLine(tr.examplePt) + '</button>';
+}
+function codeButton(v, extraStyle){
+  var tr = TRANSLATIONS[v[0]] || {};
+  return '<button type="button" class="codeblock" data-say="' + esc(codeComment(v[4])) + '"' +
+    ' title="Toque para ouvir o comentário em inglês"' +
+    (extraStyle ? ' style="' + extraStyle + '"' : "") + '>' + esc(v[4]) +
+    translationLine(tr.codePt) + '</button>';
+}
+function tokenHtml(tok){
+  var pt = TOKEN_PT[tok.toLowerCase().replace(/[^a-z]/g, "")];
+  return '<span>' + esc(tok) + '</span>' + (pt ? '<span class="token-pt">' + esc(pt) + '</span>' : "");
+}
 function renderStudy(){
   var p = state.phase;
   var cards = p.vocab.map(function(v){
-    var en=v[0], phon=v[1], pt=v[2], example=v[3], code=v[4];
+    var en=v[0], phon=v[1], pt=v[2];
     return '<article class="vcard">' +
       '<div class="word-row"><div>' +
         '<button type="button" class="word" data-say="' + esc(en) + '" title="Toque para ouvir">' + esc(en) + '</button>' +
-        '<div class="phon">/' + esc(phon) + '/</div>' +
         '<div class="pt">' + esc(pt) + '</div>' +
+        '<div class="phon">/' + esc(phon) + '/</div>' +
       '</div></div>' +
       '<div class="listen-row">' +
         '<button type="button" class="listen" data-say="' + esc(en) + '" data-rate="1">' + SPK + ' Ouvir</button>' +
@@ -1090,9 +1213,8 @@ function renderStudy(){
         '<button type="button" class="listen mic" data-speak-check="' + esc(en) + '" data-phase="' + p.id + '" title="Fale a palavra e o app confere sua pronúncia">🎤 Falar</button>' +
       '</div>' +
       masteryHtml(p.id, en) +
-      '<button type="button" class="example" data-say="' + esc(example) + '">' +
-        '<span class="tag">Exemplo real · toque para ouvir</span>' + esc(example) + '</button>' +
-      '<button type="button" class="codeblock" data-say="' + esc(codeComment(code)) + '" title="Toque para ouvir o comentário em inglês">' + esc(code) + '</button>' +
+      exampleButton(v) +
+      codeButton(v) +
     '</article>';
   }).join("");
 
@@ -1101,7 +1223,7 @@ function renderStudy(){
     '<div class="screen-head">' +
       '<div class="kicker" style="color:' + p.color + '">Fase ' + p.id + ' · Nível ' + p.level + ' · Estudo</div>' +
       '<h2>' + esc(p.title) + '</h2>' +
-      '<p>' + esc(p.desc) + ' Toque em cada palavra, frase ou código para ouvir em inglês. Quando estiver pronto, encare os 9 desafios — você tem 3 corações e precisa de 70% para avançar.</p>' +
+      '<p>' + esc(p.desc) + ' Toque em cada palavra, frase ou código para ouvir em inglês — a tradução fica sempre logo abaixo. Quando estiver pronto, encare os 9 desafios — você tem 3 corações e precisa de 70% para avançar.</p>' +
     '</div>' +
     '<div class="cta-row"><button type="button" class="btn" id="btn-start">▶ Começar o desafio (9 perguntas)</button>' +
     '<button type="button" class="btn ghost" id="btn-match">🧩 Pares rápidos</button></div>' +
@@ -1169,7 +1291,9 @@ function buildQueue(p){
         return { type:"fill", q:"Complete a frase com a palavra certa:",
           code:v[3].replace(re, "______"), sayFull:v[3], vocabEn:v[0],
           options:options, answer:pos,
-          why:"A frase completa é: “" + v[3] + "” — " + v[0] + " significa " + v[2] + "." };
+          why:"A frase completa é: “" + v[3] + "” Tradução: " +
+            ((TRANSLATIONS[v[0]] || {}).examplePt || v[2]) +
+            " — " + v[0] + " significa " + v[2] + "." };
       }
     }
     return null;
@@ -1184,7 +1308,8 @@ function buildQueue(p){
     options.splice(pos, 0, v[0]);
     return { type:"reverse", q:"Como se diz em inglês?", code:"“" + v[2] + "”",
       sayFull:v[0], vocabEn:v[0], options:options, answer:pos,
-      why:"“" + v[2] + "” em inglês é " + v[0] + " (/" + v[1] + "/). Exemplo: " + v[3] };
+      why:"“" + v[2] + "” em inglês é " + v[0] + " (/" + v[1] + "/). Exemplo: “" + v[3] +
+        "” Tradução: " + ((TRANSLATIONS[v[0]] || {}).examplePt || "") };
   })();
   /* Detetive de erros: ache a linha com problema */
   var ed = ERROR_DETECTIVE[p.id];
@@ -1238,7 +1363,11 @@ function renderQuestion(){
       (item.code
         ? (item.type === "quiz"
             ? '<button type="button" class="codeblock qcode" data-say="' + esc(codeComment(item.code)) + '" title="Toque para ouvir o comentário">' + esc(item.code) + '</button>'
-            : '<div class="codeblock qcode">' + esc(item.code) + '</div>')
+            : '<div class="codeblock qcode">' + esc(item.code) +
+              /* Complete a frase: tradução da frase logo abaixo do inglês */
+              (item.type === "fill" && TRANSLATIONS[item.vocabEn]
+                ? translationLine(TRANSLATIONS[item.vocabEn].examplePt) : "") +
+              '</div>')
         : "") +
       optionsHtml(item);
   }else if(item.type === "listening"){
@@ -1256,7 +1385,7 @@ function renderQuestion(){
       '<p class="qsub">“' + esc(item.pt) + '” — toque nos blocos na ordem certa. Toque num bloco montado para devolver.</p>' +
       '<div class="tray" id="tray"><span class="placeholder">Sua frase aparece aqui…</span></div>' +
       '<div class="bank" id="bank">' + item.shuffled.map(function(tok, i){
-          return '<button type="button" class="token" data-bank="' + i + '">' + esc(tok) + '</button>';
+          return '<button type="button" class="token" data-bank="' + i + '">' + tokenHtml(tok) + '</button>';
         }).join("") + '</div>' +
       '<div class="cta-row">' +
         '<button type="button" class="btn ghost" id="btn-hear-mine">' + SPK + ' Ouvir minha frase</button>' +
@@ -1315,7 +1444,7 @@ function wireBuilder(item){
       tray.innerHTML = '<span class="placeholder">Sua frase aparece aqui…</span>';
     }else{
       tray.innerHTML = trayTokens.map(function(bi){
-        return '<button type="button" class="token in-tray" data-tray="' + bi + '">' + esc(item.shuffled[bi]) + '</button>';
+        return '<button type="button" class="token in-tray" data-tray="' + bi + '">' + tokenHtml(item.shuffled[bi]) + '</button>';
       }).join("");
       tray.querySelectorAll("[data-tray]").forEach(function(el){
         el.addEventListener("click", function(){
@@ -1349,7 +1478,8 @@ function wireBuilder(item){
     document.querySelectorAll(".token").forEach(function(el){ el.disabled = true; });
     check.disabled = true;
     speak(item.tokens.join(" "));
-    finishAnswer(ok, (ok ? "" : "A ordem certa é: “" + item.tokens.join(" ") + "”. ") + item.why);
+    finishAnswer(ok, (ok ? "“" + item.tokens.join(" ") + "” " : "A ordem certa é: “" + item.tokens.join(" ") + "”. ") +
+      "Tradução: " + item.pt + " " + item.why);
   });
   redraw();
 }
@@ -1521,9 +1651,8 @@ function renderReviewCard(revealed){
       '</div>' +
       (revealed
         ? '<div class="fback"><div class="pt">' + esc(v[2]) + '</div>' +
-          '<button type="button" class="example" data-say="' + esc(v[3]) + '" style="margin-top:14px">' +
-          '<span class="tag">Exemplo · toque para ouvir</span>' + esc(v[3]) + '</button>' +
-          '<button type="button" class="codeblock" data-say="' + esc(codeComment(v[4])) + '" style="margin-top:10px">' + esc(v[4]) + '</button></div>' +
+          exampleButton(v, "margin-top:14px") +
+          codeButton(v, "margin-top:10px") + '</div>' +
           '<div class="grade-row">' +
             '<button type="button" class="btn red" id="rev-no">↩ Ainda não sei</button>' +
             '<button type="button" class="btn" id="rev-yes">✓ Eu sei (+5 XP)</button>' +
