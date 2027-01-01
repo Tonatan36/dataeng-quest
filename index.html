@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b1220" />
+<meta name="description" content="Jogo de fases para aprender inglês técnico para Python e dados, com áudio e gamificação. Progresso salvo neste aparelho." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DataEng Quest" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAdsElEQVR4nO2dW4xd13mY/3+tfd/nMmfOXDikRFJ3WbIuliXqQtOOE8uS4rh22xhoiwTISwu/pKgDJEhfWqBogCJ5aJrCD3kpigYBghpJYKeOJAuKEl0pmbqakinZFmlKnCFn5syc276vtf4+7DNXzpDD2efMmRmuD5IeNDNnr73Pt//1r7X+vRf6o0dBo9kubNgN0OxttECaQmiBNIXQAmkKoQXSFEILpCmEFkhTCC2QphBaIE0htECaQmiBNIXQAmkKoQXSFEILpCmEFkhTCC2QphBaIE0htECaQmiBNIXQAmkKoQXSFEILpCmEFkhTCC2QphBaIE0htECaQmiBNIXQAmkKoQXSFEILpCmEFkhTCC2QphDGsBuAy//RbAfq/TsshiQQIhAAKSJJQz3/vQ4CAjJEBESgIVzJHRcIkZQiKRCRGzY3bG46jBnDvY32KERKZLEUqRQxSYWMIfL8JzvWhh0UaEkdw3Jcf8otjVlOmRsWMq77sO1CpJSSWZp04mAh7MxnaReRIeM7Fo1wp16yiUpmhuVWRg975QnD8pbunkSKVCmhHdoGiIwblmHYhmkjN2SWRN359sL5NGozvkOhYYcEUkr4lanaxC2G5YssSqJWEneFSEnJoaeBexvEXCPL9h23Ytq+kllr/mx74TwAIrJBX9vBC0RECLWJ2yq1G5WSYXc+CppKZvmZ520YbAP2OQQARASkkHHHrXjlccN0wvalxsWfKpkh8oE6NPBARwD1A3eVa4eSuN1tXkrTkDGOa7JmHX6KgoiABgBFwWKaBKXqpFeZZIY19+m7g3ZosBOJRKo+9ZnSyMEoWGg1Ps3SiLFcWS1N3yEAQGZIKdqLF4LOrOOOjN9wH2MGgRrcUQcnECopKqNHyyOHkqjVXpxWSiLb9FZAAI7AEdi1dGiMgcHB4Nf2V8CWjrQPO09CRADsti6GQcP1arXJ20mpweUJA+rCkJRwvJHq2NEsizrNGSLaLKFDAIYQKYokAYHJ0GeIcJW7JjcmiCDJAAAcCzwHiK42emUIiigUJAkQ0OJoMVD7MBwi8m7rEudWaeRgHCx0W9OMm4MY2w9IIELkIxO3IuPd5rQUKW4yVYgAEqAj6A7XeLBk2gzPROJUNyUCl+Nm3yxjkKQgBHzuDrz/NqYI3v5QvfszsiywjM19YEixBI72PSPmQZcSlXzYzqYj5nAY+GBl50Ei2W1fMi23On5LHC4qkQL2Pw4NQCBEJTOvPOn4o1GwmETtzXouBJAEiPAnRyu/PeFVODLAWNErnfQ7Z1sfx8JjeHkcYghxAuMj8KffMb92nDEHgEBE8Lf/KH/vz0Q7ANvcyCGGFEnziD/67dvs28toMlCkAtF5err5V79EwH3nECFykUZht1GqHvCrU625j5nR/yA0gByIAAH9yiQQxWHzCr+ICCnRd2+u/u6hEgI0BS0IFSn6tar9/c+M3mDxhGjdLYMAQoLvwt/9sfX1rzLMQLZAtoFL+NY3jL/5I8s0QF5+iRAoUcYhd/K/3OPcVaVYqnamAgEMR37rptF/eyslchB357AhQBaHLSVTrzzBB9OF9V8gImlYnuOPpmmYpdHSZM96OEJTqG/V3X817s2lilYl0XOZuskx/tPhcqRoXXbMOTQD+I+/Zdx1L0vnABE4B84BEdJZeuhh9h++xZsdMPjagyGSVLXfuZnXbNVOV5JoAjmflJ866B6rqyC7xlR8D4DIpEyTqGM7ZcurDmLGv98CIRIp261yw0rjgJTcrMW5Mf+s7kiCdYthFoOuUF+s2EdtI1FrfpQJGK/C1x9jFJCxtvs1OFBE3/gCq3gg5OomASTSusGz76yoUIDB1vwIAAC8R8dgfbDbLxCkSQDIHK82iD56IF2Y5ZYBQGThFXwnAgdxymLysn4KAARAleOYybJVP0UEIWGkBGMjiJf1OYiAEg6MYtkHufqniCSJVy3mcpCwHgSQZNRtNHB/5UA5BAgii5USllNB1v+vu9+fSAAMueESKSkFIFxh4iclaArasAUMIFTUlsTXdWEMghg6AVz+ZwRADJpdiBLg67owhioUlKqNT5eB7AiQtB+nhQARlZJKCm5YbPN5uG3TdyWJITdMW0mhpMDNM1OGkCh6rpkYDLO1J5URlDh7O8h+EQsHVwZiRGCZMLMA//SORA8yseavhAB08fk31UKbjNXlDIrQZun5IP1liA5fn2MrAoPFby7QfpwNAgAAVEpKmXLDZtwk6vOs9NBqoiVB1WB/MRu+0k4mLJYRCAJBkBGUOQZK/dEnHQ7r+0CpoOTAf/0LuXARrCoIAUKCkCAEWDW4cFb9yV+Jsody3VVCBAXNvzwLitDmIGn5H153ojcawcuzzL/CDJJmU4YmEAFwgEjR7/ys+exiXDdY3WB1k42Z7EIq//WHi6e6mXfZXCIROBZ8PE3f/IP0pz8nowZGFY0qGiPw9mn65h9mMw2wLx+uKkKXx+815/74A9nJWNVkFZNVTFY2ghcvzf/pGRrgXP8+ZyDlHJNHPm+Y7sLsx0SbjsJyGEKsiAH+atV6rGLZiB9E4unF+GKqqgZuMKMDAACcQTuEWgmefJQdu5MpgpMfqGdfU50Yyi6sDz+rDqYCYYzZ7rG6eYNHsYxPt+L3FgERTTaUguKdgYhGxg4bhn3x3BsiizebWNkeQxYIABiAAuhKEkQAgAglxiy20XzgKjiDTEI3BKkIADjDsgcG39ye3sGQMkVxXsUGaCC6HGCfzUGvZ6ACDf2xnt6iadVAXBqzKbqKPQAgFXAGtTLkeToRKLqaPQCgCA3EstmzOj+YpgDDFyjnqsZcDm3Bs43+DPZxb7Xz6CdTNYXQAmkKMcAujEiRktrRoUOkBjdMGIxABIhYqR3a58ObvQPnNg0m8xtcBMIde7ZNswWuWiS8TQbzHSMQqeb8+a3MA2kGDRHVxo8Yhj2IDx9gkMgfD9AC7W90hqsphBZIUwgtkKYQWiBNIbRAmkJogTSF0AJpCqEF0hRCC6QphBZIUwgtkKYQWiBNIbRAmkJogTSF0AJpCqEF0hRCC6QphBZIUwgtkKYQWiBNIbRAmkLoR7e2y4YPm1x/z1FqgbYFAkgisd4XNK5xt5i9jxbo2kEAScwz+KjVe2UlAhAgRzGfUCSuK4e0QNcOokpl/d/f4p+YyPdLAAI0ULbSi3/4DoU9n64TdBJ9jSBQLO3bKt7DYyqSvWCjCF0evHBJXIzBYtePPaAFumYQSajyk1Mrr5wmABNlI+0+fxEdfr29M08LdC0gUCKtoyXvkTEVCuC98MNcI3h5NrsQ4XUWfkALdG0wpFSVvnKAVUxYHoJxVF3R/dHM/n5X8GZogbYMAiTKmHL9L06szn6YZ4Qn59OzXXT49RZ+QAt0DTBUsSz96iQfsyFb2oWKoUpk99lp5NfR0H01+1oghL5NySBApviY7X/5AMWrwo/L47cWkjNtdDfZamN/7g29wj4ViCEwpERRKK7+y1v7QBVK/8REvlvvshMkqfPM9BU6LuptM7VvZ6j3l0D57vMEKhCqm5lHfO/Rsf6MqwXxqll6/EDPBgBQhJ4Rn27F7zWZu8noncA7Pm4e8lQnU4EAAOD7LSDtl5lohgBAiaRUsYrpPTrmHx/3jo8np1vha/PoFdvKiaNqZ6WvTllHS6q7srUqInSfmaZMoc03GH8hUKYq37zRPOqHr8yFL8/F7zdVK0Oboc0B9skuC3tcoDzLEaS6GTI0j/jeY+Peo2PmYR8AkIEKRR/ueEnM5eUnpmh5Mw5F6PDko050qsGuaKcKBVqs9CuT/pcms3Pd8LW58LX57HxIAMzhYCAo2tNjt70pEAIgAhElilLFa5Z/bNI/MeHcU2Vls5f6KMKy2YfMg6HqCv/4mHV7hcKVhVI0WPfZGRVJVjGvtGcHQ1CQbwltHvFHbitXvnFj/F6z++Js/N6iamVoMXTyHYP2pEl7TaB8UJMpFQvkzLq55B0f9x4ZMw+5AKBiqVpZnzNWAjSw9OTBNf/H5ukvg/C1OeZtuE/9WnBVUh9JMNB7bMx7dCz9JIxemwtenc9+2SVJzOFgMlB7bC+YPSLQcsiJJAnF63bp+IT/xXH7rirzDYpVL0XNN4TvIwxVKNz7a849Iyt1GorQYt3nZmQrY9Urhp/Lz2IpxwcA86Br/Zuj5a/fEJ9uBi/Nxu8syoUULYY2y092TwSkXS9Q/p3lIcdi1u1l/wvj7rExc8oFRVcKOYr6laWWnzyIHImW6n5sJmai4MVZ5m1t6TRvyeoW5il/qiiWwNE7VveO1bPpKDw5H74yl37cJaF6AWnX72i2WwXKw74iCgVJMiYc/8uT/okJ+84KOpwSqboZwEYhJ7/iHNEzWNkEKlCaw5AiYd9RcR4YXVO54RjdFy7J+eTq4YcACFjZVASUKZC0Zl4xD0jQC0jGuF39zcPlXz+U/LQVvDQbvbkgGwkaiA7PL8XuDEi7T6D87swUxQIdbt894p8Ydx+sG5MOSaJYUnujkJN7wxBthhZTgUg+aIWvN6JTDbTYtm9iklR+Yoq5XHWyvHAMTCYaSfAPW6jcIEADF/78Z/HbC+6xunVLmfkGpYpSBUSAq0zqnTJRkgFH5/6a+8CouBiFbzTCl+eSn7UpVehwNBnArgtIu0agPORIUqEARcYB13uo7n9h3Lq9jBanWKrORiFnaftBtBjaBqUqOxeEP25EP26kZ7uUKrQ5GtvKitZVbiyvXZSM7rMz2XR0lcFXDkNxKWp973z77y5Yt5S8h+ruQ3XzRg9Nlk9ZAcCKSUsBiUJBALxmVb5xQ/mJqeTDdvDSXHSqIWZj5IgOB76LAtIuEGg5IUgE87h7f80/MeE+MMrHbBKKYkXxRiEnvxENxhwDFGUzUfTWQvh6I/2orboiT0V7QWJ7Fzqv3PjqFCubqp31rDVQdbLuczNbj2poMrQ5KEo/6iTvt1p/fd6+s+o9UnfuHzUPOICgYgVCLV+HlQsiKI+19mdHnPtqYjaOTjXCl+eSM20VCLQ5WrsiIA1fIBUIIDAPud7DY97xceuWEppMRVK1s15YWh1yciEMZL4BiHI+6b42F56cT95vycU0v0FZ1ez92na2VAWAPPwo86DrnVhbuVE2u8/NpOe6rGRu9ZtbagY6HD0OgqK3F6JTDV63nc9WvUfGnc9Wed0GSSqRIAgYAGLehjUBqWKWf/1Q6StT6c86wcuz4RsNcTFChr05pOExbIEYug/WS1+acO6v8ZpFmaJEUSwBL+uq8tTYNdBA1c7CHzfCk/Pxu01xKQYEZjNWMbe65fMWWkWx8H/tgFG3VGsp/DBUkew8M7PNPpEIJAAC8wwAoFAEL84FL82ZBxzn/lHvkbp9Z5VVTcoUxao3aluqGIE8IHUyQLTuKNt3V6u/eTh6ayF4cTb5sD3cvmx4AjGkUNh3Vyf/8z2QzwG2s979h8uL3ZDnm2gxtBhFMjnTil5vRG82sk9DEoQOZyUDYNtbOG8EAmTKGLdLX55cU7nhm+Grc8lH7SuvXVyd/G855i0XjbTz9xe6z82Yhz33wbp3rG7dXMrzOUokwFKShL3IRJEkkugZpcen/F+ZvPj7b6Vng40X43aEYUcgjr0rtdGAHE1E26BMZeeD6NRC+EYj/bhLsUSboWus7BffXxiqrig/ddA44K5kPwgkVeeZ6b4dZTn9NxEtE4iyT8L0F932Dz61bym7D9fdz4+aN/hoIMWSBK0bsoGk3sBw2IVswxaIlsZfl10HNFAupNG7i+Gr88mZluoKNBg6DG2zj5OEGyCIV0z/K1PrKzfeXYx/0mSbFY5tm9UDSYeDpORMKz7dbH/vvP2ZqvfYuHPvCK+atC6+4lJkGvZYbNgCbQgCCGr9zSftH3wqZmPmGaxs8hGLJPUnxbkCHFU7Kz9x0Drir67cAIDu0zMkCQf3nS2n267BOJJQ4Wtz3RcumQecyj+/sfy1gys9+25iVwpEABxLT0zZd1SiNxeitxey6QiImMPBGPDYVRJzjdITUyRWVW64PP2oHb3V2LRwrF8srdvIrgSG5tGS+8Co+0DNPOLvTntgVwiU90eX9eW8YhoPjrrH6nIhiU+3wpPz8emmnE+AYa+Spu/rRAxVN/NPTNi3l3vPLAMAAHLWeWYLlRsFjpsHXRUIIDLGHe+ece+RMfvuKh+xQJFK1AZnqujyfn/nGbZACKxkqkhSIteMXQFIEgUCANA1/BPj/hfGxaU4emcxfH0+PdOW7QwNhjbr57QsEZqs/OTBlQFNXrlxrhudnN9S5cY1sTT5nq/38arl3TfiPTLm3FszJhwgUolamQxbaeTSoo1n4JDngACGKZAitHl2Lmh890P/CxPWbWW0GMWSslXTsssjjq4AAF6zyk8dLD1+IPskjN5ciN5opL/oqECgydBmRVcc88qNz43ad1cpvKxyo5P1LfwsrxMnilLFfMP+7Ij38Jj7QM045CHDlaVivGwSNZ/adgyKZfJ+K3jxkpiJhvtA41AjEAIlsv39T7vPzth3VLx80XSit2i6sna9PAXSm0wD85Bn3VSq/Mah9Gw3fKMRnVrIzgd5bXJvgn9bxTQIUH5qCjn2/pQAbZZNR8GLc33IfpbPIpGUKrSYdVPJfWjUfahuHS2hxfJCSgIAxA1CDkfmGcBQXIzCH+eLrB1KJPOM4XZkQ+/CkFVMUBSfbkbvLhoTjvv5undi3L6zwnxjZcWRLc3u46pKGobWbWX7rmr1Xx5OPmpHr89Hby9uM91mSJGw7qw6n1tfuRH8w0XZ2ELlxhU/HPL6gkQgQ+OQ5z4w6j1ct25bWp9Peqez4Xpfvk6sQhm9sxi8NBu9tSDnk96MhrXlFZWBMWyBYGns6hkIINtZ5+kL3ednrFtXFY4RqUiuKaZZXieKJYUSODr31dwHRuViGr/fjE42op8syvkEEJnDt3iDkqTyk1PM5r3ROwGYTM4n3RcuFQo/ilQkgcAYt537JrxHxuy7Krxq5VG2Vw23dDpLTQFQ1FvvA8guROHrS4VmmWIuX1m02QXFr7tAoJz8bjMQK2Zv7fqDFv/rT9zP1fwTE/ZdVVYxKVGUSoBVSSUi5AXpoSAAdLh/fNw/Pi4uxfG7zfDkfPJhm1J1FYcQKJbWzWXv4fWVG+1npsXM1io3NoQAHe49MOo9MubcM2KMO0DUW7S5fJ14+SLYHG2mOiJ8oxG8OBu/syibaZ7nocP7uWjTD3aNQDkrk2kckVMous9fDP5x1rrJ7xXP3+ABgIrzhev1NVkr6faIVXr8QPlrBzvPzDT+7Mymzx3nIFKmyo8fYCVjTeVG+9oqNy77WKBM1b9zp/+lCUiVStVVqigNZCUDFKTnw/zpn/RcFxQxh7OK2Su23wUhZx27TKBlVlYcTSBIzwXJR532337i3Ffzvzjh3DPCKubKcuNKQFqVbscZK5usYl7lQAiUKvOQ16vcWH7lT9nsPjudngtYuVCewSomxZICAZxtUEVJS5UeFpPNLDg1F7w0G7/XVO0MbZav2++2kLOO3SpQzvIlthm6nDIKXpoLXpmzDvveo2PeY+PWET+vsgChNig3RoDLXqS6nl7lxiSvWSvhhyFFsvNsP175I6g3qlotTz7dYDLmGCRVejYIX50LT85nn4QAwJZLmoadIG+F3S3QMnnXhpCXQGQXwuZfnmv/4IJzT9U/MeHcX+MjvVqi9eXGV8t+IFPGhF1a986NkhG8PJd81GF+4aXT1Q1Yrk5xORpMLqTdV+eCl2aT91uqK9BmedY88PW+vrJHBFpmeWTrcBAUvt4IX2+Yhzzvkbr32Lh1c6+aETK1pciRV2587ZBxwFkpHEOgjLrPTPdz9Sm3MA85qUo/6gSvzEVvNLLpEBCZu5dCzjr2mkA5ywHJNwBAzMat753v/HDavqvqn5hwH6jxuk2puvpimVC8apW+coDitZUbby/Gp1tXSb23iCIgQM9Ak4m5OHjhUvjybPLTtool2pyVzN7v7J2Qs469KdAyaqkmyzZBUvT2QvTmgnHA8Y7VvcfGnftrzDM2nZLmqNqi/NSkedhfyX4AAKDzzHR/KjcImG+ggfE7zeCVuehUQ1zqPVmRT5/uxZCzjj0uUM7S4D8ftsjFtP39TztPTzv31Yxxe9NEWBLzjNITU5Sp3muSFKHLkzPt6K2FrT51esVWocmCFy41/8/Z+HSTMoUOZ+U9H3LWsS8EWmbtbGT81gIAoLvRuy/zyo0vTtq3rqvcwO6z0xRLLJt9mHRBaP+/C4iALsd8Onvvh5x17C+BcmhleQRgkzSICC1WfnJqfeXG2W548iqv/Lkm9uLA6prYX6+4W8dmdzxDFUrn3pp998j6yo0fXVTdDLb34M41tWG/sK8F2hxkUH7qIC6fPQHaPLsQBi/PDrxudX9x/QmUv3PjM1Xnc7W1lRsseP6ibKS9l6potsb1JxAAKSg9McWspUhDACYTc4UrN65LrjOB8sqNo773UF11s95Mo1DM5cE/zYpL191mTcXZj6OwK4BIkir/4kZj0lXtFDgDIuCoAtF9biZ/jcawm7jHuJ4EQgCheM0CSZ0fzfQei8lf2PtBS0xHqPuva2dAAu2CB5YuhwAYYiqb3/0Q1Ko2EiBH08+jUbEjECy/Svo6oe8CIZGQIjFtnzEuhMDd9EglZ9CNIU4vK5TOgKJCsQcBgMAysezttihGiIxzU8lMqf5/Hf2PQKRIiJgxzrgBWQIDfJr82mAIrQAevAMff5Q5HJHWFetQ7+W624IAFOKr76rn31Se05f29gtijDNmJGmopEDs87Cp3wLlD3fHXQA0TTeNu33+/O3CGSx24d99nf333zdNZ2BBkeh//m/5B38uyh6oXdGXISkwbJtxI0u6RAqR9/d+7rdARMhYErWUzEzbx6CxG8IPIiQZHJnE//Zt0wTIFqjf9yEAABAwDr/72/wHr6pXfqJKu8UhMm0fAJJwcRCf3v8uDJFlSTeJWo5XMwwny+Khp0EMIYzh/luxNAKyC+bVCu23TSaAOB6/B59/kyo+7gJ/iHHTccpZEiZhk7E+hx8YyCgMkaQK2hfd0pjjVbNWBMCGG4cUgW3Bzy+QjABNEBkMKAIBAAf44ByZBu6CJ3CQlHBKVW463fmzIkuY0Y8albUMQCAixnnUmUvjtuPX4qidpWHfu95rbBF4Nrx/jv7H/xW/922TpYNpCQF38O9/KJ9+XVX8XTCeJ8UNyyuNSZEGrRlkA5lkR3/06AA+FZXM/PLk2A33ZknQbHyyGzIhAIhT+NaX2W+c4DYHpL69tCm/qyXCy++o//VDKRUYQ3vp5epWqUrtoOvXm7MfNefPMt7/8AODEggAAJXK6gc+Uxk9HHbn282Zvg8gt9MmhFYAkA/Y+/7pBERQ8YENf/94JCW8yni5eiDqNuY+eWdwLzgb3FIGMcYXZ39u2iW3VFdKdttzAIA4zHyICGolGOC7KRGUHK49CEBE0i2NlsoTIo0WLp4hIBxYGjq4CAQASCQZN8dvuNfxRqNgodu6pGSGjA/yO7xuydVRiMwvj/nl8SyL5z59N4s7yI3BST1QgWDZobGDn3VLY1kaBp25JOoAKUQGiEuTwVqm7bFy9UgpADBtz6+M204ljTvz0z9J4y4bpD0weIEAAIkUIlTqN1XqRxBZGnfisJWmoZICSAHst52wdw6CPKFjzDAtx3artltliN3m9OLcz5XIkA88md8BgSCPrkoKx69Vx25yvBoyLkWapZHIIikzJSXumiWzvQIRMMYYtwzTNi3XMB0gSuJ2u/HLoH0Rke9MurkzAuWHQpICEC234pcnHb9uWi6yPIvX6myPfLsHKbI4CZtB+1ISLiolGDN37JLuoEAAvURPSQLi3DQs3zBdw3IZM7RD1w4SKZGGIouzNJAiBQDGeJGagu00YmcF6h10acQgCXbLznt7FQQERGRLqzM7fTWHUtLakwaZMexl1n1BnkoP6UYcbk20Dj97nuEvL2j2NFogTSG0QJpCaIE0hdACaQqhBdIUQgukKYQWSFMILZCmEFogTSG0QJpCaIE0hdACaQqhBdIUQgukKYQWSFMILZCmEFogTSG0QJpCaIE0hdACaQqhBdIUQgukKYQWSFMILZCmEFogTSG0QJpCaIE0hdACaQqhBdIUQgukKYQWSFOI/w/BEjUoSxEuQQAAAABJRU5ErkJggg==" />
+<title>DataEng Quest — Inglês Técnico para Python &amp; Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ DataEng Quest — tema escuro estilo IDE + jogo de fases ============ */
+  :root{
+    --bg:#0b1220; --bg2:#0e1830; --panel:#131f38; --panel2:#182747;
+    --line:#26365c; --text:#eef3ff; --muted:#a7b6d6; --faint:#7c8db3;
+    --green:#2fbf71; --green-d:#1d8f52; --red:#f0524f; --yellow:#ffd23f;
+    --blue:#3aa0ff; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(58,160,255,.16), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(47,191,113,.10), transparent 60%),
+      linear-gradient(var(--bg),var(--bg2));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:10px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- Barra superior: XP, nível, sequência, velocidade ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(11,18,32,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand{font-weight:900;font-size:1.05rem;letter-spacing:.2px;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .brand .logo{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#2fbf71,#1d8f52);color:#06280f;
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.95rem;
+    box-shadow:0 4px 0 #14663a;
+  }
+  .brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:800;letter-spacing:.4px}
+  .stat{
+    display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--line);font-weight:900;font-size:.92rem;
+  }
+  .stat .ic{font-size:1rem;line-height:1}
+  .stat small{color:var(--muted);font-weight:800;font-size:.72rem}
+  .speed{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .speed button{padding:6px 12px;border-radius:999px;font-weight:900;font-size:.85rem;color:var(--muted);min-height:36px}
+  .speed button.on{background:var(--blue);color:#fff}
+
+  /* ---------- Hero terminal ---------- */
+  .hero{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .hero-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:rgba(0,0,0,.25);border-bottom:1px solid var(--line)}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .hero-bar span{margin-left:8px;color:var(--faint);font-size:.82rem;font-weight:800}
+  .hero-body{padding:22px 22px 24px}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.55rem,5vw,2.3rem);font-weight:900;line-height:1.12}
+  .hero h1 .hl{color:var(--green)}
+  .hero p{margin:0 0 16px;color:var(--muted);font-weight:700;line-height:1.55;max-width:60ch}
+  .term-line{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#0a0f1d;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-family:"JetBrains Mono",monospace;font-size:clamp(.85rem,3.4vw,1rem);
+  }
+  .term-line:hover{border-color:var(--green)}
+  .term-line .prompt{color:var(--green);font-weight:700}
+  .term-line .kw{color:#c792ea}.term-line .str{color:var(--yellow)}
+  .spk{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+  .spk svg{width:19px;height:19px;fill:var(--blue)}
+  .hero .hint{margin-top:12px;font-size:.88rem;color:var(--faint);font-weight:700}
+
+  /* ---------- Mapa de fases ---------- */
+  .map-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:34px 2px 6px;flex-wrap:wrap}
+  .map-head h2{margin:0;font-size:1.45rem;font-weight:900}
+  .map-head p{margin:4px 0 0;color:var(--muted);font-weight:700}
+  .reset{color:var(--faint);font-weight:800;font-size:.85rem;padding:8px 10px;border-radius:10px}
+  .reset:hover{color:var(--text);background:var(--panel)}
+  .map{position:relative;margin-top:18px}
+  .map::before{content:"";position:absolute;left:37px;top:26px;bottom:26px;border-left:3px dashed var(--line)}
+  .phase-row{position:relative;display:flex;gap:18px;align-items:center;padding:20px 0}
+  .node{
+    flex:none;width:76px;height:76px;border-radius:50%;position:relative;z-index:1;
+    display:grid;place-items:center;text-align:center;
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.05rem;color:#fff;
+    border:3px solid rgba(255,255,255,.25);
+    box-shadow:0 7px 0 rgba(0,0,0,.45);
+    transition:transform .15s ease;
+  }
+  .node:hover{transform:translateY(-3px)}
+  .node:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+  .node.locked{background:#2a3550!important;color:var(--faint);box-shadow:0 7px 0 rgba(0,0,0,.45)}
+  .node .lvl{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);background:#0a0f1d;border:1px solid var(--line);color:var(--yellow);font-family:"Nunito",sans-serif;font-size:.62rem;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .phase-card{
+    flex:1;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;transition:border-color .15s ease,transform .15s ease;
+  }
+  .phase-card:hover{border-color:var(--blue)}
+  .phase-card.locked{opacity:.62}
+  .phase-card h3{margin:0 0 4px;font-size:1.12rem;font-weight:900}
+  .phase-card p{margin:0;color:var(--muted);font-weight:700;line-height:1.45;font-size:.95rem}
+  .phase-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .chip{font-size:.76rem;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .chip.done{color:#7be8ae;border-color:#1d8f52}
+  .stars{color:var(--yellow);letter-spacing:2px;font-size:.95rem}
+  .stars .off{color:#3a4a70}
+  @media(min-width:720px){
+    .phase-row:nth-child(even){padding-left:56px}
+    .map::before{left:37px}
+  }
+  .shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* ---------- Telas internas (estudo / jogo / resultado) ---------- */
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.screen.active,.shake{animation:none}.node{transition:none}}
+  .back{display:inline-flex;align-items:center;gap:7px;font-weight:900;color:var(--muted);padding:10px 6px;border-radius:10px}
+  .back:hover{color:var(--text)}
+  .screen-head{margin:6px 0 4px}
+  .screen-head .kicker{font-weight:900;font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase}
+  .screen-head h2{margin:4px 0 6px;font-size:clamp(1.4rem,5vw,1.9rem);font-weight:900}
+  .screen-head p{margin:0;color:var(--muted);font-weight:700;line-height:1.55}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 24px;border-radius:16px;font-weight:900;font-size:1.02rem;
+    background:var(--green);color:#052b14;box-shadow:0 5px 0 var(--green-d);
+    transition:transform .12s ease,box-shadow .12s ease;min-height:52px;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--green-d)}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+  .btn.ghost{background:var(--panel2);color:var(--text);box-shadow:0 5px 0 #0a0f1d;border:1px solid var(--line)}
+  .btn.blue{background:var(--blue);color:#04182e;box-shadow:0 5px 0 #1d6fc4}
+  .btn:disabled{opacity:.45;pointer-events:none}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+  .cta-row .btn{flex:1;min-width:200px}
+
+  /* ---------- Cards de estudo ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+  @media(min-width:680px){.cards{grid-template-columns:1fr 1fr}}
+  .vcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;display:flex;flex-direction:column;gap:9px}
+  .vcard .word-row{display:flex;align-items:flex-start;gap:10px}
+  .vcard .word{font-size:1.28rem;font-weight:900;line-height:1.2;text-align:left;padding:2px 0}
+  .vcard .word:hover{color:var(--blue)}
+  .vcard .phon{color:var(--yellow);font-weight:800;font-size:.92rem}
+  .vcard .pt{color:var(--muted);font-weight:800}
+  .listen-row{display:flex;gap:8px;flex-wrap:wrap}
+  .listen{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--line);font-weight:900;font-size:.88rem;min-height:40px;
+  }
+  .listen:hover{border-color:var(--blue)}
+  .listen svg{width:16px;height:16px;fill:var(--blue)}
+  .listen.slow svg{fill:var(--yellow)}
+  .example{
+    text-align:left;background:rgba(58,160,255,.08);border:1px solid rgba(58,160,255,.35);
+    border-radius:13px;padding:11px 14px;font-weight:800;line-height:1.45;width:100%;
+  }
+  .example:hover{border-color:var(--blue)}
+  .example .tag{display:block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+  .codeblock{
+    text-align:left;width:100%;background:#0a0f1d;border:1px solid var(--line);border-radius:13px;
+    padding:11px 14px;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.55;
+    color:#b8e6c8;white-space:pre-wrap;word-break:break-word;
+  }
+  .codeblock:hover{border-color:var(--green)}
+  .codeblock .cmt{color:#7186ad}
+
+  /* ---------- Jogo ---------- */
+  .game-top{display:flex;align-items:center;gap:14px;margin-top:10px}
+  .quit{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);font-weight:900;color:var(--muted);flex:none}
+  .progress{flex:1;height:16px;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#7be8ae);border-radius:999px;transition:width .35s ease}
+  .hearts{font-size:1.15rem;letter-spacing:2px;flex:none}
+  .hearts .on{color:var(--red)}
+  .hearts .off{color:#3a4a70}
+  .qtype{margin-top:24px;font-weight:900;font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
+  .qtitle{margin:6px 0 4px;font-size:clamp(1.25rem,4.6vw,1.6rem);font-weight:900;line-height:1.3}
+  .qsub{color:var(--muted);font-weight:700;line-height:1.5;margin:0 0 6px}
+  .qcode{margin:14px 0 4px;font-size:.95rem}
+  .options{display:grid;gap:12px;margin-top:18px}
+  .opt{
+    display:flex;align-items:center;gap:13px;text-align:left;width:100%;
+    background:var(--panel);border:2px solid var(--line);border-radius:16px;
+    padding:15px 17px;font-weight:800;font-size:1.02rem;line-height:1.4;min-height:58px;
+    transition:border-color .12s ease,background .12s ease;
+  }
+  .opt:hover{border-color:var(--blue)}
+  .opt .letter{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-weight:900;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:rgba(47,191,113,.14)}
+  .opt.correct .letter{background:var(--green);color:#052b14;border-color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:rgba(240,82,79,.13)}
+  .opt.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .big-listen{
+    display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin-top:18px;
+    background:var(--panel);border:2px dashed var(--blue);border-radius:18px;padding:18px;
+  }
+  .big-listen:hover{background:var(--panel2)}
+  .big-listen .spk{width:58px;height:58px;background:var(--blue);border:none}
+  .big-listen .spk svg{width:27px;height:27px;fill:#04182e}
+  .big-listen b{font-size:1.08rem;display:block}
+  .big-listen span{color:var(--muted);font-weight:700;font-size:.92rem}
+
+  /* Construtor de frases */
+  .tray{
+    min-height:76px;margin-top:18px;background:rgba(0,0,0,.22);border:2px dashed var(--line);
+    border-radius:16px;padding:13px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;
+  }
+  .tray .placeholder{color:var(--faint);font-weight:800;padding:10px 4px}
+  .bank{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .token{
+    padding:11px 16px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);
+    border-bottom:4px solid #0a0f1d;font-weight:900;font-size:1rem;min-height:48px;
+  }
+  .token:hover{border-color:var(--blue)}
+  .token.used{opacity:.28;pointer-events:none}
+  .token.in-tray{background:rgba(58,160,255,.16);border-color:var(--blue)}
+
+  /* Feedback imediato */
+  .feedback{
+    position:sticky;bottom:12px;margin-top:22px;border-radius:18px;padding:17px 19px;
+    display:none;border:2px solid;
+    padding-bottom:max(17px, env(safe-area-inset-bottom,0px));
+  }
+  .feedback.show{display:block;animation:fade .25s ease}
+  .feedback.ok{background:#0e2e1c;border-color:var(--green)}
+  .feedback.no{background:#33151a;border-color:var(--red)}
+  .feedback h3{margin:0 0 5px;font-size:1.15rem;font-weight:900}
+  .feedback.ok h3{color:#7be8ae}.feedback.no h3{color:#ff9d9b}
+  .feedback p{margin:0 0 14px;color:#dbe6fb;font-weight:700;line-height:1.55}
+  .feedback .btn{width:100%}
+  .feedback.no .btn{background:var(--red);color:#fff;box-shadow:0 5px 0 #a52e2c}
+
+  /* Resultado */
+  .result{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px 24px;margin-top:24px}
+  .result .big-stars{font-size:2.6rem;letter-spacing:8px;color:var(--yellow)}
+  .result .big-stars .off{color:#3a4a70}
+  .result h2{margin:10px 0 6px;font-size:1.7rem;font-weight:900}
+  .result p{color:var(--muted);font-weight:700;line-height:1.6;margin:0 auto;max-width:52ch}
+  .result-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+  .rstat{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px 20px;min-width:110px}
+  .rstat b{display:block;font-size:1.35rem}
+  .rstat span{color:var(--muted);font-weight:800;font-size:.8rem}
+
+  .help{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 20px}
+  .help summary{cursor:pointer;font-weight:900;padding:14px 0;min-height:36px}
+  .help p,.help li{color:var(--muted);font-weight:700;line-height:1.6}
+  .help ul{padding-left:20px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:#0a0f1d;border:1px solid var(--yellow);color:var(--text);
+    padding:13px 20px;border-radius:14px;font-weight:800;z-index:50;max-width:min(92vw,480px);
+    text-align:center;transition:transform .3s ease,opacity .3s ease;box-shadow:0 14px 34px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* ---------- Painel de progresso / meta (ideia: estatísticas dos apps SRS) ---------- */
+  .dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  @media(min-width:680px){.dash{grid-template-columns:repeat(4,1fr)}}
+  .dash-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px}
+  .dash-card b{display:block;font-size:1.3rem;font-weight:900}
+  .dash-card span{color:var(--muted);font-weight:800;font-size:.8rem}
+  .goal-bar{height:10px;background:#0a0f1d;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:9px}
+  .goal-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),#ffb02e);transition:width .4s ease}
+  .review-cta{margin-top:14px}
+  .review-cta .btn{width:100%}
+
+  /* Barra de progresso salvo + instalar (PWA) */
+  .saved-bar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;
+  }
+  .saved-bar p{margin:0;flex:1;min-width:200px;color:var(--muted);font-weight:800;line-height:1.45;font-size:.92rem}
+  .saved-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px}
+  .saved-bar.warn .saved-dot{background:var(--yellow)}
+  .install-btn{
+    display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--green);color:#7be8ae;font-weight:900;font-size:.9rem;min-height:42px;
+  }
+  .install-btn:hover{background:rgba(47,191,113,.14)}
+  .install-btn[hidden]{display:none}
+  .install-help{
+    margin-top:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:6px 20px 14px;
+  }
+  .install-help[hidden]{display:none}
+  .install-help h3{margin:14px 0 6px;font-size:1.02rem;font-weight:900}
+  .install-help p,.install-help li{color:var(--muted);font-weight:700;line-height:1.6}
+  .install-help ul{padding-left:20px;margin:6px 0}
+
+  /* Domínio da palavra (caixas de Leitner 0–5) */
+  .mastery{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:900;color:var(--muted)}
+  .mastery .boxes{display:inline-flex;gap:3px}
+  .mastery .boxes i{width:16px;height:8px;border-radius:3px;background:#2a3550;display:block}
+  .mastery .boxes i.on{background:var(--green)}
+  .listen.mic svg{fill:#ff6b9d}
+  .listen.mic.listening{border-color:#ff6b9d;color:#ffb3c9}
+
+  /* Flashcard da revisão inteligente */
+  .flash{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:30px 24px;margin-top:20px;text-align:center}
+  .flash .fword{font-size:clamp(1.5rem,6vw,2.2rem);font-weight:900;line-height:1.25}
+  .flash .fphon{color:var(--yellow);font-weight:800;margin-top:6px}
+  .flash .fback{margin-top:18px;border-top:1px dashed var(--line);padding-top:18px;text-align:left}
+  .flash .fback .pt{font-size:1.1rem;font-weight:900;text-align:center}
+  .grade-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .grade-row .btn{flex:1;min-width:160px}
+  .btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #a52e2c}
+
+  /* Pares rápidos (vocabulary pairs) */
+  .pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .pairs .col{display:grid;gap:12px;align-content:start}
+  .pair-btn{background:var(--panel);border:2px solid var(--line);border-radius:15px;padding:14px 13px;font-weight:800;line-height:1.35;min-height:58px;text-align:center}
+  .pair-btn:hover{border-color:var(--blue)}
+  .pair-btn.sel{border-color:var(--yellow);background:rgba(255,210,63,.1)}
+  .pair-btn.done{border-color:var(--green);background:rgba(47,191,113,.15);opacity:.75;pointer-events:none}
+  .pair-btn.miss{border-color:var(--red);background:rgba(240,82,79,.14)}
+  .opt .mono-opt{font-family:"JetBrains Mono",monospace;font-size:.9rem;word-break:break-word}
+</style>
+</head>
+<body>
+
+<!-- Barra de status do jogador -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+      <span>DataEng Quest<small>INGLÊS PARA PYTHON &amp; DADOS</small></span>
+    </div>
+    <div class="stat" title="Pontos de experiência"><span class="ic" aria-hidden="true">⭐</span><span id="stat-xp">0</span><small>XP</small></div>
+    <div class="stat" title="Seu nível"><span class="ic" aria-hidden="true">🏅</span><span id="stat-level">Nv 1</span></div>
+    <div class="stat" title="Sequência de acertos seguidos"><span class="ic" aria-hidden="true">🔥</span><span id="stat-streak">0</span></div>
+    <div class="speed" role="group" aria-label="Velocidade da voz em inglês">
+      <button type="button" id="speed-normal" class="on" aria-pressed="true">1.0x</button>
+      <button type="button" id="speed-slow" aria-pressed="false">0.75x</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======= TELA: MAPA ======= -->
+  <section id="screen-map" class="screen active" aria-label="Mapa de fases">
+    <div class="hero">
+      <div class="hero-bar"><span class="dot" style="background:#f0524f"></span><span class="dot" style="background:#ffd23f"></span><span class="dot" style="background:#2fbf71"></span><span class="mono">ingles_tecnico.py</span></div>
+      <div class="hero-body">
+        <h1>Do <span class="hl">print("hello")</span> à daily em inglês.</h1>
+        <p>Cinco fases, do básico (A1) ao avançado (C1), só com o inglês que você usa de verdade: Python, Pandas, SQL, erros de terminal, dashboards e reuniões. Toque em qualquer palavra ou frase para ouvir a pronúncia.</p>
+        <button type="button" class="term-line" aria-label="Ouvir em inglês: Hello, data world" data-say="Hello, data world! Let's learn technical English.">
+          <span><span class="prompt">&gt;&gt;&gt;</span> greeting = <span class="str">"Hello, data world!"</span></span>
+          <span class="spk" style="margin-left:auto" aria-hidden="true"></span>
+        </button>
+        <p class="hint">Regra do jogo: termine uma fase com pelo menos 70% de acertos para desbloquear a próxima. Você tem 3 corações por fase.</p>
+      </div>
+    </div>
+
+    <!-- Painel: meta de hoje, precisão e domínio do vocabulário -->
+    <div class="dash" id="dash" aria-label="Seu progresso"></div>
+    <div class="review-cta">
+      <button type="button" class="btn blue" id="btn-review">🧠 Revisão inteligente — palavras que voltam na hora certa</button>
+    </div>
+
+    <!-- Progresso salvo neste aparelho + instalar como app (PWA) -->
+    <div class="saved-bar" id="saved-bar">
+      <p><span class="saved-dot" aria-hidden="true"></span><span id="saved-text">Seu progresso é salvo automaticamente neste aparelho.</span></p>
+      <button type="button" class="install-btn" id="btn-install" aria-expanded="false" aria-controls="install-help">📲 Instalar no celular</button>
+    </div>
+    <div class="install-help" id="install-help" hidden>
+      <h3>Instalar o DataEng Quest como app</h3>
+      <p>Instalado, ele abre em tela cheia, com ícone próprio na tela inicial — e o progresso continua salvo neste aparelho.</p>
+      <ul>
+        <li><strong>Android (Chrome):</strong> toque no menu <strong>⋮</strong> do navegador e escolha <strong>“Instalar app”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</li>
+        <li><strong>iPhone (Safari):</strong> toque em <strong>Compartilhar</strong> e depois em <strong>“Adicionar à Tela de Início”</strong>.</li>
+        <li><strong>PC (Chrome/Edge):</strong> clique no ícone de instalar na barra de endereço, ou no menu <strong>⋮ → “Instalar DataEng Quest”</strong>.</li>
+      </ul>
+      <p>Se a opção não aparecer dentro do app onde você abriu esta página, abra o link direto no Chrome ou Safari e tente de novo por lá.</p>
+    </div>
+
+    <div class="map-head">
+      <div>
+        <h2>Mapa da jornada</h2>
+        <p>A1 → C1 · progresso salvo neste aparelho</p>
+      </div>
+      <button type="button" class="reset" id="btn-reset">↺ Recomeçar do zero</button>
+    </div>
+    <div class="map" id="map"></div>
+
+    <details class="help">
+      <summary>Como usar (celular, PC e Linux/Chrome)</summary>
+      <ul>
+        <li><strong>Ouvir:</strong> toque no ícone de alto-falante, na palavra em inglês, na frase de exemplo ou no bloco de código. A voz é a do próprio aparelho (inglês americano, en-US).</li>
+        <li><strong>Velocidade:</strong> alterne entre 1.0x (normal) e 0.75x (lento) na barra do topo, ou use o botão “Lento” em cada card.</li>
+        <li><strong>Estudar antes de jogar:</strong> ao abrir uma fase você vê os cards com pronúncia simplificada, tradução e exemplo real. Depois toque em “Começar o desafio”.</li>
+        <li><strong>Desafios:</strong> múltipla escolha, escuta (listening), construtor de frases, complete a frase, tradução reversa (português → inglês) e detetive de erros no código. Errar custa 1 coração; com 70% ou mais você avança.</li>
+        <li><strong>Revisão inteligente:</strong> inspirada nos apps de repetição espaçada (Anki/LibreLingo). Cada palavra sobe de caixa quando você acerta e volta para a primeira quando erra; as mais fracas reaparecem primeiro — e as que você marcar “ainda não sei” voltam ainda na mesma sessão.</li>
+        <li><strong>Pares rápidos e pronúncia:</strong> dentro de cada fase, ligue palavra e tradução contra o relógio. Nos cards, o botão “Falar” ouve sua voz e confere a pronúncia (se o navegador permitir o microfone).</li>
+        <li><strong>Progresso salvo:</strong> XP, fases liberadas, estrelas, caixas de revisão, precisão, sequência de dias e velocidade da voz ficam salvos neste aparelho e voltam quando você reabrir. Em outro celular ou navegador, o progresso começa do zero. “Recomeçar do zero” apaga tudo (pede confirmação com um segundo toque).</li>
+        <li><strong>Instalar como app:</strong> use o botão “Instalar no celular” logo abaixo da revisão inteligente e siga o passo a passo do seu aparelho.</li>
+        <li><strong>Compatibilidade:</strong> funciona no Chrome do Linux, Windows e Android e no Safari do iPhone. Se a voz não sair, confira o volume e toque de novo — alguns navegadores só liberam o áudio após o primeiro toque.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ======= TELA: ESTUDO ======= -->
+  <section id="screen-study" class="screen" aria-label="Cards de estudo da fase"></section>
+
+  <!-- ======= TELA: JOGO ======= -->
+  <section id="screen-game" class="screen" aria-label="Desafio da fase"></section>
+
+  <!-- ======= TELA: RESULTADO ======= -->
+  <section id="screen-result" class="screen" aria-label="Resultado da fase"></section>
+
+  <!-- ======= TELA: REVISÃO INTELIGENTE (repetição espaçada) ======= -->
+  <section id="screen-review" class="screen" aria-label="Revisão inteligente de vocabulário"></section>
+
+  <!-- ======= TELA: PARES RÁPIDOS ======= -->
+  <section id="screen-match" class="screen" aria-label="Jogo de pares de vocabulário"></section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   DataEng Quest — inglês técnico para Python & Dados
+   Estrutura: DADOS (fases) -> VOZ/SOM -> ESTADO -> TELAS -> JOGO
+   ===================================================================== */
+
+/* Ícone de alto-falante reutilizável (SVG, sem depender de emoji) */
+var SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+document.querySelectorAll(".spk").forEach(function(el){ el.innerHTML = SPK; });
+
+/* =====================================================================
+   DADOS — vocabulário: [inglês, pronúncia p/ brasileiro, tradução,
+   frase de exemplo em inglês, código real com comentário em inglês]
+   ===================================================================== */
+var PHASES = [
+{
+  id:1, level:"A1", color:"#2fbf71", icon:"</>",
+  title:"Sobrevivência no Código",
+  desc:"As palavras que aparecem em todo script Python: variável, loop, lista, dicionário e depuração.",
+  vocab:[
+    ["variable","vé-ri-a-bol","variável — guarda um valor com um nome",
+     "We store the price in a variable.",
+     "price = 49.90  # price variable"],
+    ["loop","lúp","laço de repetição — repete um bloco várias vezes",
+     "The loop runs ten times.",
+     "for i in range(10):  # loop ten times"],
+    ["array","a-rêi","vetor — coleção ordenada de valores do mesmo tipo",
+     "NumPy uses arrays for fast calculations.",
+     "import numpy as np\narr = np.array([1, 2, 3])  # numeric array"],
+    ["list","líst","lista — coleção ordenada e mutável do Python",
+     "This list contains five product names.",
+     "products = ['mouse', 'keyboard']  # product list"],
+    ["dictionary","dík-sha-né-ri","dicionário — pares de chave e valor",
+     "A dictionary stores keys and values.",
+     "user = {'name': 'Ana', 'age': 30}  # user dictionary"],
+    ["input","ín-put","entrada — dado que entra no programa",
+     "The input comes from the user.",
+     "name = input('Your name: ')  # user input"],
+    ["output","áut-put","saída — resultado que o programa mostra",
+     "Check the output in the terminal.",
+     "print(total)  # show the output"],
+    ["string","stríng","texto — sequência de caracteres entre aspas",
+     "A string is text inside quotes.",
+     "city = 'João Pessoa'  # text string"],
+    ["integer","ín-te-djer","número inteiro — sem casas decimais",
+     "Age is an integer, like thirty.",
+     "age = 30  # integer number"],
+    ["boolean","bú-li-an","booleano — verdadeiro ou falso (True/False)",
+     "A boolean is true or false.",
+     "is_active = True  # boolean flag"],
+    ["debug","di-bâg","depurar — caçar e corrigir erros no código",
+     "I need to debug this function.",
+     "print(df.head())  # debug the data"]
+  ],
+  quiz:[
+    {q:"O que esta linha faz?", code:"total = price * quantity  # multiply price by quantity",
+     options:["Soma o preço com a quantidade","Multiplica o preço pela quantidade e guarda em total","Apaga a variável total","Imprime o preço na tela"],
+     answer:1, why:"Em inglês, multiply é multiplicar. O sinal * é a multiplicação, e o resultado fica guardado na variável total."},
+    {q:"Qual palavra em inglês significa “verdadeiro ou falso”?",
+     options:["string","integer","boolean","loop"],
+     answer:2, why:"Boolean é o tipo lógico: só aceita True (verdadeiro) ou False (falso). É o que você usa em filtros e condições."},
+    {q:"Leia o código: o que sai no terminal?", code:"names = ['Ana', 'Bruno', 'Carla']\nprint(len(names))  # how many names?",
+     options:["Ana","3","names","Um erro"],
+     answer:1, why:"len() vem de length (comprimento/tamanho). A lista tem 3 nomes, então o output é 3."},
+    {q:"“I need to debug this code” significa:",
+     options:["Preciso apagar este código","Preciso depurar (corrigir os erros d)este código","Preciso enviar este código","Preciso traduzir este código"],
+     answer:1, why:"Debug é caçar o bug (erro) e corrigir. Bug é o erro; debug é o ato de investigar e consertar."}
+  ],
+  builder:[
+    {tokens:["The","loop","runs","ten","times"], pt:"O loop roda dez vezes.",
+     why:"Estrutura clássica: sujeito + verbo. The loop (o loop) + runs (roda) + ten times (dez vezes)."},
+    {tokens:["We","store","the","price","in","a","variable"], pt:"Nós guardamos o preço em uma variável.",
+     why:"Store é guardar/armazenar — palavra que você vai ver em toda documentação de dados."}
+  ]
+},
+{
+  id:2, level:"A2", color:"#3aa0ff", icon:"df",
+  title:"Python para Dados & Pandas",
+  desc:"O vocabulário do dia a dia com Pandas e SQL: dataframe, coluna, linha, junção, filtro e dados faltantes.",
+  vocab:[
+    ["dataframe","dêi-ta-frêim","tabela de dados do Pandas (linhas e colunas)",
+     "The dataframe has one thousand rows.",
+     "df = pd.read_csv('sales.csv')  # load the dataframe"],
+    ["column","có-lam","coluna da tabela",
+     "This column shows the revenue.",
+     "df['revenue']  # revenue column"],
+    ["row","rôu","linha da tabela (um registro)",
+     "Each row is one sale.",
+     "df.iloc[0]  # first row"],
+    ["merge","mârdj","juntar/combinar duas tabelas por uma chave",
+     "We merge sales with customers.",
+     "df = sales.merge(customers, on='id')  # merge tables"],
+    ["filter","fíl-ter","filtrar — selecionar só o que interessa",
+     "Filter only paid orders.",
+     "paid = df[df['status'] == 'paid']  # filter paid orders"],
+    ["null value","nâl vé-liu","valor nulo/vazio (NaN no Pandas)",
+     "This column has null values.",
+     "df.isna().sum()  # count null values"],
+    ["missing data","mí-ssing dêi-ta","dados faltantes — buracos na base",
+     "We need to handle missing data.",
+     "df = df.dropna()  # remove missing data"],
+    ["query","quí-ri","consulta — pergunta feita ao banco (SQL)",
+     "Run this query in SQL Server.",
+     "SELECT * FROM sales  -- sales query"],
+    ["dataset","dêi-ta-sét","conjunto de dados — a base inteira",
+     "The dataset comes from the CRM.",
+     "df = pd.read_excel('dataset.xlsx')  # open the dataset"],
+    ["index","ín-déks","índice — posição/rótulo de cada linha",
+     "Reset the index after filtering.",
+     "df = df.reset_index(drop=True)  # reset the index"]
+  ],
+  quiz:[
+    {q:"O que este código faz?", code:"df = df.dropna()  # remove missing data",
+     options:["Adiciona linhas vazias","Remove as linhas com dados faltantes","Ordena a tabela","Salva o arquivo"],
+     answer:1, why:"Drop é derrubar/remover e NA é o valor nulo. dropna() remove linhas com missing data (dados faltantes)."},
+    {q:"Em SQL, “SELECT name FROM customers WHERE city = 'JP'” é uma:",
+     options:["query (consulta)","merge (junção)","string (texto)","branch (ramificação)"],
+     answer:0, why:"Query (quí-ri) é a consulta ao banco. SELECT...FROM...WHERE é a query mais comum do dia a dia."},
+    {q:"Qual comando junta vendas com clientes pelo id?",
+     options:["df.head()","sales.merge(customers, on='id')","df.dropna()","print(df)"],
+     answer:1, why:"Merge é juntar duas tabelas por uma chave comum — o equivalente ao JOIN do SQL e ao PROCV do Excel."},
+    {q:"“Each row is one sale” significa:",
+     options:["Cada coluna é uma venda","Cada linha é uma venda","Cada venda é um arquivo","Cada tabela é uma venda"],
+     answer:1, why:"Row é linha e column é coluna. Each = cada. Pensar em row/column evita confusão ao ler documentação."}
+  ],
+  builder:[
+    {tokens:["The","dataframe","has","one","thousand","rows"], pt:"O dataframe tem mil linhas.",
+     why:"Has é o “tem” para he/she/it e coisas: the dataframe has... Rows é o plural de row (linha)."},
+    {tokens:["We","need","to","handle","missing","data"], pt:"Precisamos tratar os dados faltantes.",
+     why:"Handle é tratar/lidar com — verbo coringa em dados: handle errors, handle null values."}
+  ]
+},
+{
+  id:3, level:"B1", color:"#a06bff", icon:"err",
+  title:"Lendo Erros e Documentação",
+  desc:"Entenda o terminal sem traduzir palavra por palavra: erros reais do Python e o vocabulário do Git.",
+  vocab:[
+    ["SyntaxError","sín-téks é-rror","erro de sintaxe — código escrito fora da regra da linguagem",
+     "A SyntaxError means invalid syntax.",
+     "SyntaxError: invalid syntax  # check the line above"],
+    ["KeyError","quí é-rror","erro de chave — a chave não existe no dicionário/dataframe",
+     "KeyError: the column does not exist.",
+     "KeyError: 'revenue'  # column not found"],
+    ["IndentationError","in-den-têi-shan é-rror","erro de indentação — espaços/tabs desalinhados",
+     "Python is strict about indentation.",
+     "IndentationError: unexpected indent  # fix the spaces"],
+    ["IndexError","ín-déks é-rror","erro de índice — posição fora da lista",
+     "IndexError: list index out of range.",
+     "IndexError: list index out of range  # position does not exist"],
+    ["commit","co-mít","salvar uma versão do código no Git com uma mensagem",
+     "Commit your changes with a clear message.",
+     "git commit -m 'fix revenue query'  # save this version"],
+    ["branch","bréntch","ramificação — linha separada de desenvolvimento",
+     "Create a new branch for this feature.",
+     "git checkout -b feature/dashboard  # new branch"],
+    ["pull request","púl ri-quést","pedido de revisão para juntar seu código ao principal",
+     "Open a pull request for review.",
+     "PR #12: add churn chart  # pull request for review"],
+    ["repository","ri-pó-zi-tó-ri","repositório — a pasta do projeto no Git/GitHub",
+     "The repository is on GitHub.",
+     "git clone <repository-url>  # copy the repository"],
+    ["deprecated","dé-pre-quêi-ted","obsoleto/descontinuado — ainda funciona, mas será removido",
+     "This function is deprecated, use the new one.",
+     "FutureWarning: this method is deprecated  # use the new method"]
+  ],
+  quiz:[
+    {q:"O terminal mostrou: KeyError: 'revenue'. O que aconteceu?",
+     options:["A coluna 'revenue' não existe (nome errado ou ausente)","O arquivo acabou","Falta internet","A senha expirou"],
+     answer:0, why:"KeyError é erro de chave: você pediu 'revenue', mas essa chave/coluna não existe. Confira df.columns."},
+    {q:"“list index out of range” quer dizer:",
+     options:["A lista está ordenada","O índice está fora do alcance (posição que não existe)","A lista é muito grande","O índice foi apagado"],
+     answer:1, why:"Out of range = fora do alcance. Numa lista de 3 itens, pedir a posição 10 gera IndexError."},
+    {q:"Na documentação: “This method is deprecated.” Você deve:",
+     options:["Usar esse método sempre","Trocar pelo método novo, pois este será removido","Apagar o projeto","Ignorar, é só um elogio"],
+     answer:1, why:"Deprecated = descontinuado. Ainda roda hoje, mas a biblioteca avisa que vai remover — migre para a alternativa."},
+    {q:"Antes de juntar seu código ao principal, você abre um:",
+     options:["commit","branch","pull request","repository"],
+     answer:2, why:"O fluxo é: branch nova → commits → pull request para revisão → merge. O PR é onde o time revisa seu código."}
+  ],
+  builder:[
+    {tokens:["The","column","does","not","exist"], pt:"A coluna não existe.",
+     why:"Does not + verbo é a negação no presente: does not exist = não existe. Frase que você lê em todo KeyError."},
+    {tokens:["Commit","your","changes","with","a","clear","message"], pt:"Faça commit das suas alterações com uma mensagem clara.",
+     why:"Changes são alterações. Mensagem clara de commit é o que separa um histórico profissional de um confuso."}
+  ]
+},
+{
+  id:4, level:"B2", color:"#ffb02e", icon:"KPI",
+  title:"Análise, Dashboards e Métricas",
+  desc:"O inglês de negócio e BI: receita, churn, tendência, outlier, previsão e o pipeline de dados.",
+  vocab:[
+    ["KPI","quêi-pi-ái","indicador-chave de desempenho (Key Performance Indicator)",
+     "Our main KPI is monthly revenue.",
+     "kpi = revenue / customers  # key performance indicator"],
+    ["revenue","ré-ve-niu","receita/faturamento — dinheiro que entra",
+     "Revenue grew ten percent this month.",
+     "total_revenue = df['amount'].sum()  # monthly revenue"],
+    ["churn rate","tchârn rêit","taxa de cancelamento/perda de clientes",
+     "The churn rate dropped to two percent.",
+     "churn = lost / total_customers  # churn rate"],
+    ["trend","trénd","tendência — direção dos dados ao longo do tempo",
+     "The trend is going up.",
+     "df.plot(x='month', y='revenue')  # revenue trend"],
+    ["outlier","áut-lái-er","valor fora do padrão — ponto muito diferente dos demais",
+     "This outlier distorts the average.",
+     "df[df['amount'] > 10000]  # find outliers"],
+    ["insight","ín-sáit","descoberta útil a partir dos dados",
+     "The main insight is about churn.",
+     "# insight: churn rises after price changes"],
+    ["stakeholder","stêik-rôul-der","parte interessada — quem usa/decide com a análise",
+     "Share the dashboard with stakeholders.",
+     "# stakeholder report: weekly sales summary"],
+    ["forecast","fór-kést","previsão — estimativa do futuro com base no histórico",
+     "The forecast shows growth next quarter.",
+     "forecast = model.predict(next_month)  # sales forecast"],
+    ["pipeline","pái-plain","fluxo automatizado de dados, etapa por etapa",
+     "The pipeline runs every night.",
+     "# pipeline: extract, transform, load"],
+    ["ETL","i-ti-él","Extract, Transform, Load — extrair, transformar e carregar dados",
+     "ETL moves data into the warehouse.",
+     "# ETL job finished successfully"]
+  ],
+  quiz:[
+    {q:"“Revenue grew 10% this month” significa:",
+     options:["A receita caiu 10% este mês","A receita cresceu 10% este mês","Os custos cresceram 10%","Vendemos 10 produtos"],
+     answer:1, why:"Grew é o passado de grow (crescer). Revenue é receita — não confunda com profit (lucro)."},
+    {q:"Um cliente que cancela o serviço aumenta qual métrica?",
+     options:["forecast","churn rate","pipeline","stakeholder"],
+     answer:1, why:"Churn é a perda/cancelamento de clientes. Churn rate é a taxa dessa perda no período."},
+    {q:"Na reunião: “This outlier distorts the average.” O problema é:",
+     options:["A média está distorcida por um valor fora do padrão","Faltam dados na tabela","O gráfico está sem título","A receita caiu"],
+     answer:0, why:"Outlier é o ponto fora da curva e average é média. Um outlier gigante puxa a média e engana a leitura."},
+    {q:"ETL é a sigla de:",
+     options:["Extract, Transform, Load","Excel, Table, List","Error, Test, Log","Export, Transfer, Link"],
+     answer:0, why:"Extract (extrair), Transform (transformar/limpar) e Load (carregar no destino) — o coração do pipeline de dados."}
+  ],
+  builder:[
+    {tokens:["Revenue","grew","ten","percent","this","month"], pt:"A receita cresceu dez por cento este mês.",
+     why:"Frase pronta para apresentar dashboard: métrica + grew (cresceu) + quanto + período."},
+    {tokens:["The","pipeline","runs","every","night"], pt:"O pipeline roda toda noite.",
+     why:"Every night = toda noite. Runs aqui é “executa/roda”, o mesmo verbo do loop da Fase 1."}
+  ]
+},
+{
+  id:5, level:"C1", color:"#ff6b9d", icon:"★",
+  title:"Reuniões e Entrevistas Técnicas",
+  desc:"Frases completas para daily standup, explicar seu projeto e responder entrevista de Analista de Dados.",
+  vocab:[
+    ["Yesterday, I worked on the sales dashboard.","iés-ter-dêi, ái uârkt on dâ sêils désh-bord","Ontem, eu trabalhei no dashboard de vendas.",
+     "Yesterday, I worked on the sales dashboard and fixed the revenue chart.",
+     "# daily update: yesterday, today, blockers"],
+    ["Today, I will finish the ETL pipeline.","tu-dêi, ái uíl fí-nish dâ i-ti-él pái-plain","Hoje, vou terminar o pipeline de ETL.",
+     "Today, I will finish the ETL pipeline and test the output.",
+     "# today: finish and test the pipeline"],
+    ["I'm blocked by missing access to the database.","áim blókt bái mí-ssing ék-ssés tu dâ dêi-ta-bêis","Estou bloqueado por falta de acesso ao banco de dados.",
+     "I'm blocked by missing access, so I need help from the data team.",
+     "# blocker: database access pending"],
+    ["I built a dashboard that shows churn by region.","ái bílt a désh-bord dét shôus tchârn bái rí-djan","Eu construí um dashboard que mostra o churn por região.",
+     "I built a dashboard that shows churn by region and by plan.",
+     "# project: churn dashboard by region"],
+    ["The data comes from the CRM and from Excel files.","dâ dêi-ta câms from dâ si-ar-ém end from ék-ssél fáils","Os dados vêm do CRM e de arquivos Excel.",
+     "The data comes from the CRM, so I clean it with Python first.",
+     "# sources: CRM and Excel files"],
+    ["I cleaned the data using Python and Pandas.","ái clínd dâ dêi-ta iú-zing pái-thon end pén-das","Eu limpei os dados usando Python e Pandas.",
+     "I cleaned the data using Python and Pandas, removing duplicates.",
+     "df = df.drop_duplicates()  # I cleaned the data"],
+    ["I found an insight about customer churn.","ái fáund an ín-sáit a-báut câs-to-mer tchârn","Encontrei um insight sobre o churn de clientes.",
+     "I found an insight: churn rises after the first price increase.",
+     "# insight found in the churn analysis"],
+    ["My strength is turning raw data into clear reports.","mái strénth is târ-ning ró dêi-ta ín-tu clír ri-pórts","Meu ponto forte é transformar dados brutos em relatórios claros.",
+     "My strength is turning raw data into clear reports for managers.",
+     "# strength: raw data into clear reports"],
+    ["I'm currently learning SQL and Power BI.","áim câ-rent-li lâr-ning és-qui-él end páuer bi-ái","Atualmente estou aprendendo SQL e Power BI.",
+     "I'm currently learning SQL and Power BI to grow as a data analyst.",
+     "# currently learning: SQL and Power BI"],
+    ["Could you repeat the question, please?","cúd iú ri-pít dâ qués-tchan, plís","Você poderia repetir a pergunta, por favor?",
+     "Could you repeat the question, please? I want to answer correctly.",
+     "# interview phrase: repeat the question"]
+  ],
+  quiz:[
+    {q:"Na daily, o que você diz para falar do que fez ontem?",
+     options:["Today, I will finish the pipeline.","Yesterday, I worked on the dashboard.","I'm blocked by missing access.","Could you repeat the question?"],
+     answer:1, why:"A daily tem 3 partes: yesterday (ontem), today (hoje) e blockers (bloqueios). Worked on = trabalhei em."},
+    {q:"“I'm blocked by missing access” quer dizer que você:",
+     options:["Terminou a tarefa","Está bloqueado por falta de acesso","Bloqueou o banco de dados","Precisa de férias"],
+     answer:1, why:"Blocked by = bloqueado por. Dizer o bloqueio cedo é o que a daily espera — sem vergonha, é o processo."},
+    {q:"Numa entrevista, “My strength is...” serve para falar:",
+     options:["Do seu salário","Do seu ponto forte","Da sua fraqueza","Do seu horário"],
+     answer:1, why:"Strength é força/ponto forte. Complete com algo concreto: turning raw data into clear reports."},
+    {q:"Você não entendeu a pergunta do entrevistador. O que dizer?",
+     options:["I don't know. Bye.","Could you repeat the question, please?","Yesterday, I worked on it.","The data comes from Excel."],
+     answer:1, why:"Pedir para repetir é profissional e comum até entre nativos. Could you... please? é a forma educada de pedir."}
+  ],
+  builder:[
+    {tokens:["Yesterday,","I","worked","on","the","sales","dashboard"], pt:"Ontem, eu trabalhei no dashboard de vendas.",
+     why:"Abertura clássica da daily: Yesterday, I worked on... Troque o final pelo que você fez de verdade."},
+    {tokens:["I","cleaned","the","data","using","Python","and","Pandas"], pt:"Eu limpei os dados usando Python e Pandas.",
+     why:"Using = usando. Frase de entrevista que resume seu processo: ação + dados + ferramentas."}
+  ]
+}
+];
+
+/* =====================================================================
+   VOZ (Text-to-Speech en-US) + SONS DE FEEDBACK
+   ===================================================================== */
+var speed = 1.0; /* 1.0 normal | 0.75 lento — alternado na barra do topo */
+
+function speak(text, rate){
+  if(!("speechSynthesis" in window)){ toast("Este navegador não tem voz (speechSynthesis). Tente o Chrome."); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = rate || speed;
+  var voices = window.speechSynthesis.getVoices();
+  for(var i=0;i<voices.length;i++){
+    if(voices[i].lang && voices[i].lang.replace("_","-").toLowerCase().indexOf("en-us") === 0){ u.voice = voices[i]; break; }
+  }
+  window.speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); }; }
+
+/* Bipes curtos de acerto/erro com WebAudio (criado no primeiro toque) */
+var audioCtx = null;
+function beep(notes){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    notes.forEach(function(freq, i){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime + i*0.11);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i*0.11 + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + i*0.11);
+      o.stop(audioCtx.currentTime + i*0.11 + 0.24);
+    });
+  }catch(e){ /* sem áudio, o feedback visual continua */ }
+}
+var soundOk = function(){ beep([660, 880]); };
+var soundNo = function(){ beep([220, 165]); };
+
+/* =====================================================================
+   ESTADO DO JOGO (salvo neste aparelho — ver PERSISTÊNCIA abaixo)
+   ===================================================================== */
+var state = {
+  xp: 0,
+  streak: 0,          /* acertos seguidos */
+  bestStreak: 0,
+  unlocked: 1,        /* maior fase liberada */
+  results: {},        /* faseId -> {best: %, stars: n} */
+  phase: null,        /* fase atual em estudo/jogo */
+  queue: [],          /* perguntas da tentativa */
+  qIndex: 0,
+  hearts: 3,
+  correct: 0,
+  answered: false,
+  /* Ideias dos repositórios de referência (LibreLingo, FreeLingo, Lexora, Julia): */
+  mastery: {},        /* "fase:palavra" -> caixa de Leitner 0..5 (repetição espaçada) */
+  spoken: {},         /* palavras já pontuadas no treino de pronúncia */
+  attempts: {},       /* tentativas por fase (gira as perguntas ao rejogar) */
+  totalAnswered: 0,   /* para a precisão geral do painel */
+  totalCorrect: 0,
+  reviewQueue: [],    /* fila da revisão inteligente */
+  reviewDone: 0,
+  reviewTotal: 0,
+  /* Progresso entre visitas (persistido) */
+  xpToday: 0,         /* XP ganho hoje, para a meta diária */
+  xpDate: "",         /* dia (AAAA-MM-DD local) ao qual xpToday se refere */
+  dayStreak: 0,       /* dias seguidos estudando */
+  lastStudyDate: ""   /* último dia com XP ganho */
+};
+var DAILY_GOAL_XP = 100; /* meta de XP por dia mostrada no painel */
+
+/* =====================================================================
+   PERSISTÊNCIA — progresso salvo neste aparelho (localStorage)
+   Salva: XP, sequência, fases liberadas, estrelas, caixas de revisão,
+   pronúncias pontuadas, tentativas, precisão, meta do dia, dias
+   seguidos e velocidade da voz. Sem conta e sem servidor: cada
+   aparelho/navegador tem o seu progresso.
+   ===================================================================== */
+var STORAGE_KEY = "dataeng-quest-progress-v1";
+var lastKnownXp = null;  /* para creditar só o XP novo na meta do dia */
+var saveFailed = false;  /* navegador bloqueou o salvamento */
+
+function dateKey(d){
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+function todayKey(){ return dateKey(new Date()); }
+function yesterdayKey(){
+  var d = new Date(); d.setDate(d.getDate() - 1);
+  return dateKey(d);
+}
+function clampInt(v, min, max){
+  v = Math.floor(Number(v));
+  if(!isFinite(v)) return min;
+  return Math.max(min, Math.min(max, v));
+}
+
+function saveProgress(){
+  /* Vira o dia: a meta diária recomeça, o XP total continua */
+  var today = todayKey();
+  if(state.xpDate !== today){ state.xpDate = today; state.xpToday = 0; }
+  /* Ficou um dia sem estudar: a sequência de dias zera até o próximo XP */
+  if(state.lastStudyDate && state.lastStudyDate !== today && state.lastStudyDate !== yesterdayKey())
+    state.dayStreak = 0;
+  if(lastKnownXp !== null && state.xp > lastKnownXp){
+    state.xpToday += state.xp - lastKnownXp;
+    if(state.lastStudyDate !== today){
+      state.dayStreak = state.lastStudyDate === yesterdayKey() ? state.dayStreak + 1 : 1;
+      state.lastStudyDate = today;
+    }
+  }
+  lastKnownXp = state.xp;
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      v: 1,
+      xp: state.xp, streak: state.streak, bestStreak: state.bestStreak,
+      unlocked: state.unlocked, results: state.results,
+      mastery: state.mastery, spoken: state.spoken, attempts: state.attempts,
+      totalAnswered: state.totalAnswered, totalCorrect: state.totalCorrect,
+      xpToday: state.xpToday, xpDate: state.xpDate,
+      dayStreak: state.dayStreak, lastStudyDate: state.lastStudyDate,
+      speed: speed, savedAt: new Date().toISOString()
+    }));
+    saveFailed = false;
+  }catch(e){
+    saveFailed = true; /* modo privado/bloqueado: o jogo segue na sessão */
+  }
+  renderSavedBar();
+}
+
+function loadProgress(){
+  var data = null;
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    data = JSON.parse(raw);
+  }catch(e){ return false; }
+  if(!data || data.v !== 1) return false;
+
+  state.xp = clampInt(data.xp, 0, 1000000);
+  state.streak = clampInt(data.streak, 0, 100000);
+  state.bestStreak = clampInt(data.bestStreak, 0, 100000);
+  state.unlocked = clampInt(data.unlocked, 1, PHASES.length);
+  state.totalAnswered = clampInt(data.totalAnswered, 0, 1000000);
+  state.totalCorrect = Math.min(state.totalAnswered, clampInt(data.totalCorrect, 0, 1000000));
+  state.xpToday = clampInt(data.xpToday, 0, 100000);
+  state.xpDate = typeof data.xpDate === "string" ? data.xpDate : "";
+  state.dayStreak = clampInt(data.dayStreak, 0, 100000);
+  state.lastStudyDate = typeof data.lastStudyDate === "string" ? data.lastStudyDate : "";
+  if(data.speed === 0.75 || data.speed === 1) speed = data.speed;
+
+  state.results = {};
+  if(data.results && typeof data.results === "object"){
+    PHASES.forEach(function(p){
+      var r = data.results[p.id];
+      if(r && typeof r === "object")
+        state.results[p.id] = { best: clampInt(r.best, 0, 100), stars: clampInt(r.stars, 0, 3) };
+    });
+  }
+  state.mastery = {};
+  if(data.mastery && typeof data.mastery === "object"){
+    Object.keys(data.mastery).forEach(function(k){
+      if(/^[1-5]:.+/.test(k)) state.mastery[k] = clampInt(data.mastery[k], 0, 5);
+    });
+  }
+  state.spoken = {};
+  if(data.spoken && typeof data.spoken === "object"){
+    Object.keys(data.spoken).forEach(function(k){
+      if(/^[1-5]:.+/.test(k) && data.spoken[k]) state.spoken[k] = true;
+    });
+  }
+  state.attempts = {};
+  if(data.attempts && typeof data.attempts === "object"){
+    PHASES.forEach(function(p){
+      if(data.attempts[p.id] != null) state.attempts[p.id] = clampInt(data.attempts[p.id], 0, 100000);
+    });
+  }
+  lastKnownXp = state.xp;
+  return state.xp > 0 || state.unlocked > 1 || Object.keys(state.results).length > 0;
+}
+
+function renderSavedBar(){
+  var bar = document.getElementById("saved-bar");
+  var text = document.getElementById("saved-text");
+  if(!bar || !text) return;
+  bar.classList.toggle("warn", saveFailed);
+  if(saveFailed){
+    text.textContent = "Este navegador bloqueou o salvamento — o progresso vale só nesta visita.";
+  }else if(state.xp > 0 || state.unlocked > 1){
+    text.textContent = "Progresso salvo neste aparelho · " + state.xp + " XP · Fase " + state.unlocked + " liberada" +
+      (state.dayStreak > 0 ? " · 🔥 " + state.dayStreak + (state.dayStreak === 1 ? " dia" : " dias") + " de estudo" : "");
+  }else{
+    text.textContent = "Seu progresso é salvo automaticamente neste aparelho.";
+  }
+}
+
+/* --- Domínio por palavra (caixas de Leitner, como no Lexora/Anki) --- */
+function masteryKey(phaseId, en){ return phaseId + ":" + en; }
+function getBox(phaseId, en){ return state.mastery[masteryKey(phaseId, en)] || 0; }
+function bumpBox(phaseId, en, delta){
+  var k = masteryKey(phaseId, en);
+  var v = (state.mastery[k] || 0) + delta;
+  state.mastery[k] = Math.max(0, Math.min(5, v));
+  saveProgress();
+  return state.mastery[k];
+}
+function masteryHtml(phaseId, en){
+  var box = getBox(phaseId, en), boxes = "";
+  for(var i=1;i<=5;i++) boxes += '<i class="' + (i<=box ? "on" : "") + '"></i>';
+  var label = box === 0 ? "nova" : box >= 4 ? "dominada" : "caixa " + box + " de 5";
+  return '<span class="mastery" title="Repetição espaçada: acerte para a palavra subir de caixa">🧠 <span class="boxes">' + boxes + '</span> ' + label + '</span>';
+}
+
+function levelInfo(xp){
+  var lvl = Math.floor(xp / 120) + 1;
+  var titles = ["Iniciante","Explorador de Dados","Analista em Formação","Analista de Dados","Data Engineer","Mestre do Pipeline"];
+  return { n: lvl, title: titles[Math.min(lvl-1, titles.length-1)] };
+}
+function renderStats(){
+  saveProgress(); /* toda mudança de XP/precisão já fica salva */
+  document.getElementById("stat-xp").textContent = state.xp;
+  var li = levelInfo(state.xp);
+  document.getElementById("stat-level").textContent = "Nv " + li.n;
+  document.getElementById("stat-level").title = li.title;
+  document.getElementById("stat-streak").textContent = state.streak;
+  renderDash();
+}
+/* Painel de estatísticas + meta (ideia: FreeLingo/Lexora) */
+function renderDash(){
+  var dash = document.getElementById("dash");
+  if(!dash) return;
+  var mastered = 0, toReview = 0, seen = 0;
+  PHASES.forEach(function(p){
+    if(p.id > state.unlocked) return;
+    p.vocab.forEach(function(v){
+      var box = getBox(p.id, v[0]);
+      if(box > 0) seen++;
+      if(box >= 4) mastered++;
+      else if(box > 0) toReview++;
+    });
+  });
+  var acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) + "%" : "—";
+  var goalPct = Math.min(100, Math.round((state.xpToday / DAILY_GOAL_XP) * 100));
+  dash.innerHTML =
+    '<div class="dash-card"><b>' + state.xpToday + ' / ' + DAILY_GOAL_XP + ' XP</b><span>META DE HOJE' +
+      (state.dayStreak > 0 ? ' · 🔥 ' + state.dayStreak + (state.dayStreak === 1 ? ' DIA' : ' DIAS') : '') + '</span>' +
+      '<div class="goal-bar"><i style="width:' + goalPct + '%"></i></div></div>' +
+    '<div class="dash-card"><b>' + acc + '</b><span>PRECISÃO (' + state.totalCorrect + '/' + state.totalAnswered + ')</span></div>' +
+    '<div class="dash-card"><b>' + mastered + ' 🏆</b><span>PALAVRAS DOMINADAS</span></div>' +
+    '<div class="dash-card"><b>' + toReview + ' 🧠</b><span>PARA REVISAR' + (seen ? "" : " · jogue uma fase") + '</span></div>';
+}
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function starsHtml(n){
+  var out = "";
+  for(var i=1;i<=3;i++) out += (i<=n ? "★" : '<span class="off">★</span>');
+  return out;
+}
+
+/* =====================================================================
+   TELA: MAPA DE FASES
+   ===================================================================== */
+function renderMap(){
+  var map = document.getElementById("map");
+  map.innerHTML = PHASES.map(function(p){
+    var locked = p.id > state.unlocked;
+    var res = state.results[p.id];
+    var meta = "";
+    if(locked){
+      meta = '<span class="chip">🔒 Conclua a fase anterior com 70%</span>';
+    }else if(res){
+      meta = '<span class="chip done">✓ Concluída · melhor: ' + res.best + '%</span>' +
+             '<span class="stars" aria-label="' + res.stars + ' de 3 estrelas">' + starsHtml(res.stars) + '</span>' +
+             '<span class="chip">Jogar de novo</span>';
+    }else{
+      meta = '<span class="chip">▶ ' + p.vocab.length + ' cards de estudo</span><span class="chip">9 desafios</span><span class="chip">❤❤❤</span>';
+    }
+    return '<div class="phase-row">' +
+      '<button type="button" class="node' + (locked ? " locked" : "") + '" data-phase="' + p.id + '" ' +
+        'style="background:linear-gradient(145deg,' + p.color + ',' + p.color + 'bb)" ' +
+        'aria-label="Fase ' + p.id + ': ' + esc(p.title) + (locked ? " (bloqueada)" : "") + '">' +
+        (locked ? "🔒" : esc(p.icon)) +
+        '<span class="lvl">FASE ' + p.id + ' · ' + p.level + '</span></button>' +
+      '<button type="button" class="phase-card' + (locked ? " locked" : "") + '" data-phase="' + p.id + '">' +
+        '<h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>' +
+        '<span class="phase-meta">' + meta + '</span>' +
+      '</button></div>';
+  }).join("");
+  map.querySelectorAll("[data-phase]").forEach(function(el){
+    el.addEventListener("click", function(){ openPhase(Number(el.getAttribute("data-phase")), el); });
+  });
+}
+
+function openPhase(id, el){
+  if(id > state.unlocked){
+    if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    toast("Fase bloqueada: termine a fase " + (id-1) + " com pelo menos 70% de acertos para liberar.");
+    soundNo();
+    return;
+  }
+  state.phase = PHASES[id-1];
+  renderStudy();
+  showScreen("screen-study");
+}
+
+/* =====================================================================
+   TELA: ESTUDO (cards clicáveis com áudio normal e lento)
+   ===================================================================== */
+/* Extrai o comentário em inglês do código para ser falado ao tocar nele */
+function codeComment(code){
+  var lines = code.split("\n");
+  for(var i=0;i<lines.length;i++){
+    var m = lines[i].match(/(?:#|--)\s*(.+)$/);
+    if(m) return m[1].trim();
+  }
+  return code;
+}
+function renderStudy(){
+  var p = state.phase;
+  var cards = p.vocab.map(function(v){
+    var en=v[0], phon=v[1], pt=v[2], example=v[3], code=v[4];
+    return '<article class="vcard">' +
+      '<div class="word-row"><div>' +
+        '<button type="button" class="word" data-say="' + esc(en) + '" title="Toque para ouvir">' + esc(en) + '</button>' +
+        '<div class="phon">/' + esc(phon) + '/</div>' +
+        '<div class="pt">' + esc(pt) + '</div>' +
+      '</div></div>' +
+      '<div class="listen-row">' +
+        '<button type="button" class="listen" data-say="' + esc(en) + '" data-rate="1">' + SPK + ' Ouvir</button>' +
+        '<button type="button" class="listen slow" data-say="' + esc(en) + '" data-rate="0.75">' + SPK + ' Lento 0.75x</button>' +
+        '<button type="button" class="listen mic" data-speak-check="' + esc(en) + '" data-phase="' + p.id + '" title="Fale a palavra e o app confere sua pronúncia">🎤 Falar</button>' +
+      '</div>' +
+      masteryHtml(p.id, en) +
+      '<button type="button" class="example" data-say="' + esc(example) + '">' +
+        '<span class="tag">Exemplo real · toque para ouvir</span>' + esc(example) + '</button>' +
+      '<button type="button" class="codeblock" data-say="' + esc(codeComment(code)) + '" title="Toque para ouvir o comentário em inglês">' + esc(code) + '</button>' +
+    '</article>';
+  }).join("");
+
+  document.getElementById("screen-study").innerHTML =
+    '<button type="button" class="back" id="study-back">← Voltar ao mapa</button>' +
+    '<div class="screen-head">' +
+      '<div class="kicker" style="color:' + p.color + '">Fase ' + p.id + ' · Nível ' + p.level + ' · Estudo</div>' +
+      '<h2>' + esc(p.title) + '</h2>' +
+      '<p>' + esc(p.desc) + ' Toque em cada palavra, frase ou código para ouvir em inglês. Quando estiver pronto, encare os 9 desafios — você tem 3 corações e precisa de 70% para avançar.</p>' +
+    '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="btn-start">▶ Começar o desafio (9 perguntas)</button>' +
+    '<button type="button" class="btn ghost" id="btn-match">🧩 Pares rápidos</button></div>' +
+    '<div class="cards">' + cards + '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="btn-start2">▶ Começar o desafio</button></div>';
+
+  document.getElementById("study-back").addEventListener("click", function(){ renderMap(); showScreen("screen-map"); });
+  document.getElementById("btn-start").addEventListener("click", startGame);
+  document.getElementById("btn-start2").addEventListener("click", startGame);
+  document.getElementById("btn-match").addEventListener("click", startMatch);
+}
+
+/* =====================================================================
+   JOGO — monta a fila misturando quiz, escuta e construtor de frases
+   ===================================================================== */
+function shuffleSeeded(arr, seed){
+  var a = arr.slice(), s = seed;
+  for(var i=a.length-1;i>0;i--){
+    s = (s * 9301 + 49297) % 233280;
+    var j = Math.floor((s / 233280) * (i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  if(a.join(" ") === arr.join(" ") && a.length > 1){ a.push(a.shift()); }
+  return a;
+}
+/* Detetive de erros (ideia: FreeLingo "Error Detective") — 1 por fase */
+var ERROR_DETECTIVE = {
+  1:{ lines:["price = 49.90","name = 'Ana'","total = price * quantity","print(total"], answer:3,
+      why:"Falta fechar o parêntese: print(total). Sem fechar, o Python acusa SyntaxError — confira sempre os pares (), [] e {}." },
+  2:{ lines:["df = pd.read_csv('sales.csv')","df = df.dropna()","print(df.head())","df['revenue'].sum("], answer:3,
+      why:"A chamada sum( ficou aberta. Fechar parênteses é o erro nº 1 de quem está começando — o terminal aponta a última linha." },
+  3:{ lines:["for name in names:","    print(name)","  print('done')","print('end')"], answer:2,
+      why:"A linha print('done') está com 2 espaços, fora do bloco de 4. Isso gera IndentationError: o Python lê espaços como estrutura." },
+  4:{ lines:["revenue = df['amount'].sum()","customers = df['id'].nunique()","ticket = revenue / customers","print('ticket: ' + ticket)"], answer:3,
+      why:"Não dá para somar texto com número: 'ticket: ' + ticket gera TypeError. Use f-string: print(f'ticket: {ticket}')." },
+  5:{ lines:["# daily update","yesterday = 'dashboard'","today = 'ETL pipeline'","blocker = 'database access'"], answer:3,
+      why:"Pegadinha: nenhuma linha tem erro de sintaxe — mas na daily, blocker se fala em voz alta: “I'm blocked by missing access”. Código certo não substitui comunicação." }
+};
+
+function buildQueue(p){
+  var attempt = state.attempts[p.id] || 0;
+  /* Escuta gerada do vocabulário (gira a cada tentativa) */
+  var listening = [0,1].map(function(n){
+    var idx = (1 + n*3 + attempt*2) % p.vocab.length;
+    var v = p.vocab[idx];
+    var wrong = [2,5,8].map(function(off){ return p.vocab[(idx+off) % p.vocab.length][2]; });
+    var options = wrong.slice();
+    var pos = (p.id + n + attempt) % 4;
+    options.splice(pos, 0, v[2]);
+    return { type:"listening", say:v[0], vocabEn:v[0], options:options, answer:pos,
+      why:"Você ouviu “" + v[0] + "” (/" + v[1] + "/), que significa: " + v[2] + "." };
+  });
+  /* Complete a frase (fill in the blank — Julia/Lexora): some a palavra do exemplo */
+  var fill = (function(){
+    for(var t=0;t<p.vocab.length;t++){
+      var idx = (3 + attempt + t) % p.vocab.length;
+      var v = p.vocab[idx];
+      var word = v[0].split(" ")[0].replace(/[^A-Za-z]/g,"");
+      var re = new RegExp("\\b" + word + "\\b", "i");
+      if(word.length > 2 && re.test(v[3])){
+        var wrong = [1,4,7].map(function(off){ return p.vocab[(idx+off) % p.vocab.length][0]; });
+        var options = wrong.slice();
+        var pos = (p.id + attempt + 1) % 4;
+        options.splice(pos, 0, v[0]);
+        return { type:"fill", q:"Complete a frase com a palavra certa:",
+          code:v[3].replace(re, "______"), sayFull:v[3], vocabEn:v[0],
+          options:options, answer:pos,
+          why:"A frase completa é: “" + v[3] + "” — " + v[0] + " significa " + v[2] + "." };
+      }
+    }
+    return null;
+  })();
+  /* Tradução reversa (reverse — Lexora): português -> inglês */
+  var reverse = (function(){
+    var idx = (6 + attempt*3) % p.vocab.length;
+    var v = p.vocab[idx];
+    var wrong = [1,4,7].map(function(off){ return p.vocab[(idx+off) % p.vocab.length][0]; });
+    var options = wrong.slice();
+    var pos = (p.id + attempt + 2) % 4;
+    options.splice(pos, 0, v[0]);
+    return { type:"reverse", q:"Como se diz em inglês?", code:"“" + v[2] + "”",
+      sayFull:v[0], vocabEn:v[0], options:options, answer:pos,
+      why:"“" + v[2] + "” em inglês é " + v[0] + " (/" + v[1] + "/). Exemplo: " + v[3] };
+  })();
+  /* Detetive de erros: ache a linha com problema */
+  var ed = ERROR_DETECTIVE[p.id];
+  var detective = { type:"detective", q:"Detetive de erros: qual linha tem o problema (ou merece sua atenção)?",
+    options:ed.lines, answer:ed.answer, why:ed.why, monoOptions:true };
+  /* Quiz gira entre as 4 perguntas a cada tentativa */
+  var quizAll = p.quiz.map(function(q){ return {type:"quiz", q:q.q, code:q.code||null, options:q.options, answer:q.answer, why:q.why}; });
+  var quiz = [quizAll[attempt % 4], quizAll[(attempt+2) % 4]];
+  var builder = p.builder.map(function(b, i){
+    return { type:"builder", tokens:b.tokens, shuffled:shuffleSeeded(b.tokens, p.id*17 + i*31 + 7 + attempt*13), pt:b.pt, why:b.why };
+  });
+  /* 9 desafios misturando os 6 tipos */
+  return [quiz[0], listening[0], fill, builder[0], detective, reverse, quiz[1], builder[1], listening[1]];
+}
+
+function startGame(){
+  state.queue = buildQueue(state.phase);
+  state.attempts[state.phase.id] = (state.attempts[state.phase.id] || 0) + 1;
+  saveProgress(); /* a rotação das perguntas também persiste */
+  state.qIndex = 0;
+  state.hearts = 3;
+  state.correct = 0;
+  showScreen("screen-game");
+  renderQuestion();
+}
+
+function heartsHtml(){
+  var out = "";
+  for(var i=0;i<3;i++) out += '<span class="' + (i < state.hearts ? "on" : "off") + '">♥</span>';
+  return out;
+}
+
+function renderQuestion(){
+  state.answered = false;
+  var p = state.phase, item = state.queue[state.qIndex];
+  var total = state.queue.length;
+  var pct = Math.round((state.qIndex / total) * 100);
+  var head =
+    '<div class="game-top">' +
+      '<button type="button" class="quit" id="btn-quit" aria-label="Sair do desafio">✕</button>' +
+      '<div class="progress" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="hearts" aria-label="' + state.hearts + ' corações restantes">' + heartsHtml() + '</div>' +
+    '</div>' +
+    '<p class="qsub" style="margin-top:10px">Fase ' + p.id + ' · ' + p.level + ' — pergunta ' + (state.qIndex+1) + ' de ' + total + '</p>';
+
+  var body = "";
+  if(item.type === "quiz" || item.type === "fill" || item.type === "reverse" || item.type === "detective"){
+    var labels = { quiz:"Quiz · interprete", fill:"Complete a frase", reverse:"Tradução reversa · PT → EN", detective:"Detetive de erros" };
+    body = '<div class="qtype">' + labels[item.type] + '</div>' +
+      '<h2 class="qtitle">' + esc(item.q) + '</h2>' +
+      (item.code
+        ? (item.type === "quiz"
+            ? '<button type="button" class="codeblock qcode" data-say="' + esc(codeComment(item.code)) + '" title="Toque para ouvir o comentário">' + esc(item.code) + '</button>'
+            : '<div class="codeblock qcode">' + esc(item.code) + '</div>')
+        : "") +
+      optionsHtml(item);
+  }else if(item.type === "listening"){
+    body = '<div class="qtype">Listening · escuta</div>' +
+      '<h2 class="qtitle">Ouça em inglês e escolha a tradução correta</h2>' +
+      '<button type="button" class="big-listen" data-say="' + esc(item.say) + '">' +
+        '<span class="spk" aria-hidden="true">' + SPK + '</span>' +
+        '<span><b>Toque para ouvir</b><span>Pode repetir quantas vezes quiser</span></span></button>' +
+      '<div class="listen-row" style="margin-top:12px">' +
+        '<button type="button" class="listen slow" data-say="' + esc(item.say) + '" data-rate="0.75">' + SPK + ' Ouvir devagar (0.75x)</button></div>' +
+      optionsHtml(item);
+  }else{ /* builder */
+    body = '<div class="qtype">Construtor de frases</div>' +
+      '<h2 class="qtitle">Monte a frase em inglês</h2>' +
+      '<p class="qsub">“' + esc(item.pt) + '” — toque nos blocos na ordem certa. Toque num bloco montado para devolver.</p>' +
+      '<div class="tray" id="tray"><span class="placeholder">Sua frase aparece aqui…</span></div>' +
+      '<div class="bank" id="bank">' + item.shuffled.map(function(tok, i){
+          return '<button type="button" class="token" data-bank="' + i + '">' + esc(tok) + '</button>';
+        }).join("") + '</div>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn ghost" id="btn-hear-mine">' + SPK + ' Ouvir minha frase</button>' +
+        '<button type="button" class="btn blue" id="btn-check" disabled>Verificar</button>' +
+      '</div>';
+  }
+
+  document.getElementById("screen-game").innerHTML = head + body +
+    '<div class="feedback" id="feedback" aria-live="polite"></div>';
+
+  document.getElementById("btn-quit").addEventListener("click", function(){
+    toast("Desafio encerrado. Seu XP e fases liberadas estão salvos neste aparelho.");
+    renderMap(); showScreen("screen-map");
+  });
+
+  if(item.type === "builder") wireBuilder(item);
+  else wireOptions(item);
+}
+
+function optionsHtml(item){
+  var letters = ["A","B","C","D"];
+  return '<div class="options">' + item.options.map(function(opt, i){
+    return '<button type="button" class="opt" data-opt="' + i + '">' +
+      '<span class="letter">' + letters[i] + '</span><span' + (item.monoOptions ? ' class="mono-opt"' : '') + '>' + esc(opt) + '</span></button>';
+  }).join("") + '</div>';
+}
+
+function wireOptions(item){
+  document.querySelectorAll("[data-opt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(state.answered) return;
+      var chosen = Number(btn.getAttribute("data-opt"));
+      var ok = chosen === item.answer;
+      document.querySelectorAll("[data-opt]").forEach(function(b){
+        b.disabled = true;
+        var i = Number(b.getAttribute("data-opt"));
+        if(i === item.answer) b.classList.add("correct");
+        else if(i === chosen) b.classList.add("wrong");
+      });
+      if(item.type === "listening") speak(item.say);
+      if(item.sayFull) speak(item.sayFull);
+      /* Repetição espaçada: acertou sobe de caixa, errou volta à primeira */
+      if(item.vocabEn) bumpBox(state.phase.id, item.vocabEn, ok ? 1 : -5);
+      finishAnswer(ok, item.why);
+    });
+  });
+}
+
+function wireBuilder(item){
+  var trayTokens = []; /* índices do banco, na ordem montada */
+  var tray = document.getElementById("tray");
+  var check = document.getElementById("btn-check");
+
+  function redraw(){
+    if(trayTokens.length === 0){
+      tray.innerHTML = '<span class="placeholder">Sua frase aparece aqui…</span>';
+    }else{
+      tray.innerHTML = trayTokens.map(function(bi){
+        return '<button type="button" class="token in-tray" data-tray="' + bi + '">' + esc(item.shuffled[bi]) + '</button>';
+      }).join("");
+      tray.querySelectorAll("[data-tray]").forEach(function(el){
+        el.addEventListener("click", function(){
+          if(state.answered) return;
+          var bi = Number(el.getAttribute("data-tray"));
+          trayTokens = trayTokens.filter(function(x){ return x !== bi; });
+          document.querySelector('[data-bank="' + bi + '"]').classList.remove("used");
+          redraw();
+        });
+      });
+    }
+    check.disabled = trayTokens.length !== item.tokens.length;
+  }
+  document.querySelectorAll("[data-bank]").forEach(function(el){
+    el.addEventListener("click", function(){
+      if(state.answered) return;
+      var bi = Number(el.getAttribute("data-bank"));
+      trayTokens.push(bi);
+      el.classList.add("used");
+      redraw();
+    });
+  });
+  document.getElementById("btn-hear-mine").addEventListener("click", function(){
+    if(trayTokens.length === 0){ toast("Monte pelo menos um bloco para ouvir sua frase."); return; }
+    speak(trayTokens.map(function(bi){ return item.shuffled[bi]; }).join(" "));
+  });
+  check.addEventListener("click", function(){
+    if(state.answered) return;
+    var mine = trayTokens.map(function(bi){ return item.shuffled[bi]; }).join(" ");
+    var ok = mine === item.tokens.join(" ");
+    document.querySelectorAll(".token").forEach(function(el){ el.disabled = true; });
+    check.disabled = true;
+    speak(item.tokens.join(" "));
+    finishAnswer(ok, (ok ? "" : "A ordem certa é: “" + item.tokens.join(" ") + "”. ") + item.why);
+  });
+  redraw();
+}
+
+/* Feedback imediato + XP/corações/sequência */
+function finishAnswer(ok, why){
+  state.answered = true;
+  state.totalAnswered++;
+  if(ok) state.totalCorrect++;
+  var gained = 0;
+  if(ok){
+    state.correct++;
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    gained = 10 + (state.streak % 3 === 0 ? 5 : 0); /* bônus a cada 3 acertos seguidos */
+    state.xp += gained;
+    soundOk();
+  }else{
+    state.hearts--;
+    state.streak = 0;
+    soundNo();
+  }
+  renderStats();
+
+  var heartsEl = document.querySelector(".hearts");
+  if(heartsEl){ heartsEl.innerHTML = heartsHtml(); heartsEl.setAttribute("aria-label", state.hearts + " corações restantes"); }
+  var bar = document.querySelector(".progress i");
+  if(bar) bar.style.width = Math.round(((state.qIndex+1) / state.queue.length) * 100) + "%";
+
+  var last = state.qIndex === state.queue.length - 1;
+  var fb = document.getElementById("feedback");
+  fb.className = "feedback show " + (ok ? "ok" : "no");
+  fb.innerHTML =
+    '<h3>' + (ok ? "✓ Correto! +" + gained + " XP" + (state.streak >= 3 ? " · sequência de " + state.streak + " 🔥" : "")
+                 : "✗ Não foi dessa vez" + (state.hearts > 0 ? " · restam " + state.hearts + " ♥" : " · sem corações")) + '</h3>' +
+    '<p>' + esc(why) + '</p>' +
+    '<button type="button" class="btn" id="btn-next">' +
+      (state.hearts <= 0 ? "Ver resultado" : last ? "Ver resultado" : "Continuar →") + '</button>';
+  document.getElementById("btn-next").addEventListener("click", nextStep);
+  fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function nextStep(){
+  if(state.hearts <= 0){ renderResult(false); return; }
+  if(state.qIndex < state.queue.length - 1){
+    state.qIndex++;
+    renderQuestion();
+    window.scrollTo(0,0);
+  }else{
+    renderResult(true);
+  }
+}
+
+/* =====================================================================
+   TELA: RESULTADO (70% libera a próxima fase)
+   ===================================================================== */
+function renderResult(finished){
+  var p = state.phase, total = state.queue.length;
+  var pct = Math.round((state.correct / total) * 100);
+  var passed = finished && pct >= 70;
+  var stars = pct >= 95 ? 3 : pct >= 85 ? 2 : passed ? 1 : 0;
+  var unlockedNow = false;
+
+  if(passed){
+    var prev = state.results[p.id];
+    state.results[p.id] = {
+      best: Math.max(pct, prev ? prev.best : 0),
+      stars: Math.max(stars, prev ? prev.stars : 0)
+    };
+    if(p.id === state.unlocked && p.id < PHASES.length){
+      state.unlocked = p.id + 1;
+      unlockedNow = true;
+    }
+  }
+  saveProgress(); /* estrelas e fase liberada ficam salvas na hora */
+  var isLast = p.id === PHASES.length;
+  var title, msg;
+  if(passed && isLast){
+    title = "🏆 Jornada completa, Data Engineer!";
+    msg = "Você concluiu as 5 fases, do A1 ao C1. Agora é praticar em voz alta: repita as frases da daily, leia erros sem traduzir e apresente seus dashboards em inglês.";
+  }else if(passed){
+    title = "Fase " + p.id + " concluída!";
+    msg = unlockedNow
+      ? "Você atingiu " + pct + "% e desbloqueou a Fase " + (p.id+1) + " (" + PHASES[p.id].level + " — " + PHASES[p.id].title + ")."
+      : "Você atingiu " + pct + "%. Continue revisando para pegar as 3 estrelas.";
+  }else if(!finished){
+    title = "Sem corações 💔";
+    msg = "Você acertou " + state.correct + " de " + total + " antes de perder os 3 corações. Volte aos cards de estudo, ouça cada palavra devagar e tente de novo — errar aqui é o treino.";
+  }else{
+    title = "Quase lá!";
+    msg = "Você fez " + pct + "% e precisa de pelo menos 70% para avançar. Revise os cards e tente novamente.";
+  }
+
+  document.getElementById("screen-result").innerHTML =
+    '<div class="result">' +
+      '<div class="big-stars" aria-label="' + stars + ' de 3 estrelas">' + starsHtml(stars) + '</div>' +
+      '<h2>' + esc(title) + '</h2><p>' + esc(msg) + '</p>' +
+      '<div class="result-stats">' +
+        '<div class="rstat"><b>' + pct + '%</b><span>ACERTOS (' + state.correct + '/' + total + ')</span></div>' +
+        '<div class="rstat"><b>' + state.xp + ' XP</b><span>NÍVEL ' + levelInfo(state.xp).n + ' · ' + esc(levelInfo(state.xp).title) + '</span></div>' +
+        '<div class="rstat"><b>' + state.bestStreak + ' 🔥</b><span>MELHOR SEQUÊNCIA</span></div>' +
+      '</div>' +
+      '<div class="cta-row">' +
+        (passed && !isLast ? '<button type="button" class="btn" id="res-next">▶ Fase ' + (p.id+1) + ': ' + esc(PHASES[p.id].title) + '</button>' : "") +
+        '<button type="button" class="btn ' + (passed && !isLast ? "ghost" : "") + '" id="res-retry">↺ Jogar esta fase de novo</button>' +
+      '</div>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn ghost" id="res-study">Estudar os cards</button>' +
+        '<button type="button" class="btn ghost" id="res-map">Voltar ao mapa</button>' +
+      '</div>' +
+    '</div>';
+
+  if(passed) beep([660, 880, 1100]);
+  showScreen("screen-result");
+  document.getElementById("res-retry").addEventListener("click", startGame);
+  document.getElementById("res-study").addEventListener("click", function(){ renderStudy(); showScreen("screen-study"); });
+  document.getElementById("res-map").addEventListener("click", function(){ renderMap(); showScreen("screen-map"); });
+  var nextBtn = document.getElementById("res-next");
+  if(nextBtn) nextBtn.addEventListener("click", function(){ openPhase(p.id + 1); });
+}
+
+/* =====================================================================
+   REVISÃO INTELIGENTE — repetição espaçada (LibreLingo/Anki/Lexora)
+   Palavras fracas primeiro; "ainda não sei" volta na mesma sessão.
+   ===================================================================== */
+function startReview(){
+  var pool = [];
+  PHASES.forEach(function(p){
+    if(p.id > state.unlocked) return;
+    p.vocab.forEach(function(v){ pool.push({ phase:p, v:v, box:getBox(p.id, v[0]) }); });
+  });
+  pool.sort(function(a,b){ return a.box - b.box; });
+  state.reviewQueue = pool.slice(0, 12);
+  state.reviewDone = 0;
+  state.reviewTotal = state.reviewQueue.length;
+  showScreen("screen-review");
+  renderReviewCard(false);
+}
+function renderReviewCard(revealed){
+  var el = document.getElementById("screen-review");
+  if(state.reviewQueue.length === 0){
+    el.innerHTML =
+      '<button type="button" class="back" id="rev-back">← Voltar ao mapa</button>' +
+      '<div class="result"><div class="big-stars">★★★</div>' +
+      '<h2>Revisão concluída!</h2>' +
+      '<p>Você revisou ' + state.reviewTotal + ' palavras. As que você marcou “eu sei” subiram de caixa e demoram mais para voltar; as outras reaparecem logo. É assim que a memória fixa.</p>' +
+      '<div class="cta-row"><button type="button" class="btn" id="rev-again">↺ Revisar de novo</button>' +
+      '<button type="button" class="btn ghost" id="rev-map">Voltar ao mapa</button></div></div>';
+    document.getElementById("rev-back").addEventListener("click", goMap);
+    document.getElementById("rev-map").addEventListener("click", goMap);
+    document.getElementById("rev-again").addEventListener("click", startReview);
+    return;
+  }
+  var item = state.reviewQueue[0], p = item.phase, v = item.v;
+  var pct = Math.round((state.reviewDone / Math.max(1, state.reviewTotal)) * 100);
+  el.innerHTML =
+    '<button type="button" class="back" id="rev-back">← Voltar ao mapa</button>' +
+    '<div class="screen-head"><div class="kicker" style="color:var(--blue)">Revisão inteligente · repetição espaçada</div>' +
+    '<h2>Você lembra desta?</h2>' +
+    '<p>Restam ' + state.reviewQueue.length + ' na fila · Fase ' + p.id + ' (' + p.level + ') · ' + masteryHtml(p.id, v[0]) + '</p></div>' +
+    '<div class="progress" style="margin-top:14px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="flash">' +
+      '<button type="button" class="fword" data-say="' + esc(v[0]) + '" title="Toque para ouvir">' + esc(v[0]) + '</button>' +
+      '<div class="fphon">/' + esc(v[1]) + '/</div>' +
+      '<div class="listen-row" style="justify-content:center;margin-top:14px">' +
+        '<button type="button" class="listen" data-say="' + esc(v[0]) + '" data-rate="1">' + SPK + ' Ouvir</button>' +
+        '<button type="button" class="listen slow" data-say="' + esc(v[0]) + '" data-rate="0.75">' + SPK + ' Lento</button>' +
+        '<button type="button" class="listen mic" data-speak-check="' + esc(v[0]) + '" data-phase="' + p.id + '">🎤 Falar</button>' +
+      '</div>' +
+      (revealed
+        ? '<div class="fback"><div class="pt">' + esc(v[2]) + '</div>' +
+          '<button type="button" class="example" data-say="' + esc(v[3]) + '" style="margin-top:14px">' +
+          '<span class="tag">Exemplo · toque para ouvir</span>' + esc(v[3]) + '</button>' +
+          '<button type="button" class="codeblock" data-say="' + esc(codeComment(v[4])) + '" style="margin-top:10px">' + esc(v[4]) + '</button></div>' +
+          '<div class="grade-row">' +
+            '<button type="button" class="btn red" id="rev-no">↩ Ainda não sei</button>' +
+            '<button type="button" class="btn" id="rev-yes">✓ Eu sei (+5 XP)</button>' +
+          '</div>'
+        : '<div class="grade-row"><button type="button" class="btn blue" id="rev-show">Mostrar a tradução</button></div>') +
+    '</div>';
+  document.getElementById("rev-back").addEventListener("click", goMap);
+  if(!revealed){
+    document.getElementById("rev-show").addEventListener("click", function(){ renderReviewCard(true); });
+  }else{
+    document.getElementById("rev-yes").addEventListener("click", function(){
+      bumpBox(p.id, v[0], 1);
+      state.xp += 5; state.reviewDone++;
+      state.reviewQueue.shift();
+      soundOk(); renderStats(); renderReviewCard(false);
+    });
+    document.getElementById("rev-no").addEventListener("click", function(){
+      bumpBox(p.id, v[0], -5); /* volta à caixa 0 */
+      var again = state.reviewQueue.shift();
+      /* Reaparece ainda nesta sessão, algumas cartas depois (Lexora: missed return) */
+      state.reviewQueue.splice(Math.min(3, state.reviewQueue.length), 0, again);
+      state.reviewTotal++;
+      soundNo(); renderStats(); renderReviewCard(false);
+      toast("Sem problema: “" + v[0] + "” volta daqui a pouco nesta revisão.");
+    });
+  }
+}
+function goMap(){ renderMap(); renderStats(); showScreen("screen-map"); }
+
+/* =====================================================================
+   PARES RÁPIDOS — vocabulary pairs (FreeLingo/Lexora)
+   ===================================================================== */
+function startMatch(){
+  var p = state.phase;
+  var attempt = state.attempts[p.id] || 0;
+  var picked = shuffleSeeded(p.vocab, p.id*41 + attempt*7).slice(0, 5);
+  var left = shuffleSeeded(picked, p.id*43 + attempt);
+  var right = shuffleSeeded(picked, p.id*47 + attempt*3);
+  var selLeft = null, selRight = null, matched = 0, errors = 0;
+  var startedAt = Date.now();
+
+  var el = document.getElementById("screen-match");
+  el.innerHTML =
+    '<button type="button" class="back" id="match-back">← Voltar aos cards</button>' +
+    '<div class="screen-head"><div class="kicker" style="color:' + p.color + '">Fase ' + p.id + ' · ' + p.level + ' · Pares rápidos</div>' +
+    '<h2>Ligue a palavra à tradução</h2>' +
+    '<p>Toque numa palavra em inglês (ouça a pronúncia) e depois na tradução certa. Acerto vale +4 XP e sobe a palavra de caixa.</p></div>' +
+    '<p class="qsub" id="match-status" style="margin-top:12px">0 de 5 pares · 0 erros</p>' +
+    '<div class="pairs"><div class="col" id="pairs-left">' +
+      left.map(function(v){ return '<button type="button" class="pair-btn" data-en="' + esc(v[0]) + '">' + esc(v[0]) + '</button>'; }).join("") +
+    '</div><div class="col" id="pairs-right">' +
+      right.map(function(v){ return '<button type="button" class="pair-btn" data-pt-for="' + esc(v[0]) + '">' + esc(v[2]) + '</button>'; }).join("") +
+    '</div></div><div id="match-end"></div>';
+  showScreen("screen-match");
+  document.getElementById("match-back").addEventListener("click", function(){ renderStudy(); showScreen("screen-study"); });
+
+  function status(){
+    document.getElementById("match-status").textContent = matched + " de 5 pares · " + errors + (errors === 1 ? " erro" : " erros");
+  }
+  function tryPair(){
+    if(!selLeft || !selRight) return;
+    var en = selLeft.getAttribute("data-en");
+    if(en === selRight.getAttribute("data-pt-for")){
+      selLeft.classList.add("done"); selRight.classList.add("done");
+      selLeft.classList.remove("sel"); selRight.classList.remove("sel");
+      matched++; state.xp += 4; bumpBox(p.id, en, 1);
+      soundOk(); renderStats();
+      selLeft = null; selRight = null; status();
+      if(matched === 5){
+        var secs = Math.round((Date.now() - startedAt) / 1000);
+        document.getElementById("match-end").innerHTML =
+          '<div class="result" style="margin-top:22px"><div class="big-stars">' + starsHtml(errors === 0 ? 3 : errors <= 2 ? 2 : 1) + '</div>' +
+          '<h2>Pares completos em ' + secs + 's!</h2>' +
+          '<p>' + (errors === 0 ? "Sem nenhum erro — vocabulário afiado." : errors + (errors === 1 ? " erro" : " erros") + " no caminho; as palavras certas subiram de caixa na revisão.") + '</p>' +
+          '<div class="cta-row"><button type="button" class="btn" id="match-again">↺ Jogar de novo</button>' +
+          '<button type="button" class="btn ghost" id="match-study">Voltar aos cards</button></div></div>';
+        beep([660, 880, 1100]);
+        document.getElementById("match-again").addEventListener("click", startMatch);
+        document.getElementById("match-study").addEventListener("click", function(){ renderStudy(); showScreen("screen-study"); });
+        document.getElementById("match-end").scrollIntoView({behavior:"smooth", block:"nearest"});
+      }
+    }else{
+      errors++; soundNo();
+      var l = selLeft, r = selRight;
+      l.classList.add("miss"); r.classList.add("miss");
+      bumpBox(p.id, en, -1);
+      setTimeout(function(){
+        l.classList.remove("miss","sel"); r.classList.remove("miss","sel");
+      }, 650);
+      selLeft = null; selRight = null; status();
+    }
+  }
+  el.querySelectorAll("[data-en]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.classList.contains("done")) return;
+      el.querySelectorAll("[data-en]").forEach(function(b){ b.classList.remove("sel"); });
+      selLeft = btn; btn.classList.add("sel");
+      speak(btn.getAttribute("data-en"));
+      tryPair();
+    });
+  });
+  el.querySelectorAll("[data-pt-for]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.classList.contains("done")) return;
+      el.querySelectorAll("[data-pt-for]").forEach(function(b){ b.classList.remove("sel"); });
+      selRight = btn; btn.classList.add("sel");
+      tryPair();
+    });
+  });
+}
+
+/* =====================================================================
+   TREINO DE PRONÚNCIA — reconhecimento de voz (Bublo/Lexora)
+   ===================================================================== */
+function normalizeSpeech(s){
+  return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function checkPronunciation(target, phaseId, btn){
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){
+    toast("Este navegador não reconhece voz. No Chrome (Linux/Android) o botão Falar funciona; ouça e repita em voz alta por enquanto.");
+    speak(target, 0.75);
+    return;
+  }
+  var rec = new Rec();
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+  var original = btn.innerHTML;
+  btn.classList.add("listening");
+  btn.innerHTML = "🎤 Ouvindo… fale agora";
+  rec.onresult = function(ev){
+    var heard = [];
+    for(var i=0;i<ev.results[0].length;i++) heard.push(ev.results[0][i].transcript);
+    var want = normalizeSpeech(target);
+    var ok = heard.some(function(h){
+      var got = normalizeSpeech(h);
+      return got === want || got.indexOf(want) !== -1 || want.indexOf(got) !== -1;
+    });
+    if(ok){
+      var key = masteryKey(phaseId, target);
+      if(!state.spoken[key]){ state.spoken[key] = true; state.xp += 5; bumpBox(phaseId, target, 1); }
+      soundOk(); renderStats();
+      toast("🎉 Pronúncia reconhecida: “" + heard[0] + "” (+5 XP)");
+    }else{
+      soundNo();
+      toast("Ouvi “" + heard[0] + "”. O alvo é “" + target + "” — ouça devagar e tente de novo.");
+      speak(target, 0.75);
+    }
+  };
+  rec.onerror = function(ev){
+    if(ev.error === "not-allowed" || ev.error === "service-not-allowed")
+      toast("Microfone bloqueado. Libere o microfone para este site nas configurações do navegador.");
+    else if(ev.error === "no-speech")
+      toast("Não ouvi nada. Toque em Falar e diga a palavra logo em seguida.");
+    else
+      toast("Não consegui ouvir agora (" + ev.error + "). Tente de novo.");
+  };
+  rec.onend = function(){ btn.classList.remove("listening"); btn.innerHTML = original; };
+  try{ rec.start(); }catch(e){ btn.classList.remove("listening"); btn.innerHTML = original; }
+}
+
+/* =====================================================================
+   LIGAÇÕES GERAIS: clique-para-ouvir, velocidade e recomeçar
+   ===================================================================== */
+document.addEventListener("click", function(ev){
+  var mic = ev.target.closest ? ev.target.closest("[data-speak-check]") : null;
+  if(mic){
+    checkPronunciation(mic.getAttribute("data-speak-check"), Number(mic.getAttribute("data-phase")), mic);
+    return;
+  }
+  var el = ev.target.closest ? ev.target.closest("[data-say]") : null;
+  if(!el) return;
+  var rate = el.getAttribute("data-rate");
+  speak(el.getAttribute("data-say"), rate ? parseFloat(rate) : undefined);
+});
+document.getElementById("btn-review").addEventListener("click", startReview);
+
+var btnNormal = document.getElementById("speed-normal");
+var btnSlow = document.getElementById("speed-slow");
+function setSpeed(v, silent){
+  speed = v;
+  btnNormal.classList.toggle("on", v === 1);
+  btnSlow.classList.toggle("on", v === 0.75);
+  btnNormal.setAttribute("aria-pressed", v === 1 ? "true" : "false");
+  btnSlow.setAttribute("aria-pressed", v === 0.75 ? "true" : "false");
+  saveProgress(); /* a velocidade preferida também fica salva */
+  if(!silent) speak(v === 1 ? "Normal speed." : "Slow speed.", v);
+}
+btnNormal.addEventListener("click", function(){ setSpeed(1); });
+btnSlow.addEventListener("click", function(){ setSpeed(0.75); });
+
+/* Recomeçar apaga o progresso salvo: pede um segundo toque para confirmar */
+var resetArmed = false, resetTimer = null;
+document.getElementById("btn-reset").addEventListener("click", function(){
+  var btn = document.getElementById("btn-reset");
+  if(!resetArmed){
+    resetArmed = true;
+    btn.textContent = "⚠ Toque de novo para apagar tudo";
+    toast("Isso apaga XP, fases liberadas, estrelas e revisões salvas neste aparelho.");
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function(){
+      resetArmed = false;
+      btn.textContent = "↺ Recomeçar do zero";
+    }, 5000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  btn.textContent = "↺ Recomeçar do zero";
+  state.xp = 0; state.streak = 0; state.bestStreak = 0;
+  state.unlocked = 1; state.results = {};
+  state.mastery = {}; state.spoken = {}; state.attempts = {};
+  state.totalAnswered = 0; state.totalCorrect = 0;
+  state.xpToday = 0; state.xpDate = ""; state.dayStreak = 0; state.lastStudyDate = "";
+  lastKnownXp = 0;
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){ /* segue e salva o zero abaixo */ }
+  renderStats(); renderMap();
+  toast("Progresso zerado. Boa jornada, do A1 ao C1!");
+});
+
+/* =====================================================================
+   INSTALAR COMO APP (PWA) — manifesto + ícones em assets/
+   Se o navegador oferecer a instalação direta, usamos o prompt dele;
+   senão, mostramos o passo a passo do aparelho.
+   ===================================================================== */
+var deferredInstall = null;
+var btnInstall = document.getElementById("btn-install");
+var installHelp = document.getElementById("install-help");
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+         window.navigator.standalone === true;
+}
+if(isStandalone()) btnInstall.hidden = true; /* já está rodando como app */
+window.addEventListener("beforeinstallprompt", function(ev){
+  ev.preventDefault();
+  deferredInstall = ev;
+  btnInstall.hidden = false;
+  btnInstall.textContent = "📲 Instalar app";
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall = null;
+  btnInstall.hidden = true;
+  installHelp.hidden = true;
+  toast("🎉 DataEng Quest instalado! Abra pelo ícone na tela inicial.");
+});
+btnInstall.addEventListener("click", function(){
+  if(deferredInstall){
+    var installEvent = deferredInstall;
+    deferredInstall = null;
+    var showInstallPrompt = installEvent.prompt.bind(installEvent); /* API de instalação do PWA */
+    showInstallPrompt();
+    if(installEvent.userChoice){
+      installEvent.userChoice.then(function(choice){
+        if(choice && choice.outcome !== "accepted")
+          toast("Sem problema: dá para instalar depois pelo menu do navegador.");
+      });
+    }
+    return;
+  }
+  installHelp.hidden = !installHelp.hidden;
+  btnInstall.setAttribute("aria-expanded", installHelp.hidden ? "false" : "true");
+  if(!installHelp.hidden) installHelp.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+/* Service worker do PWA: cache do app para abertura rápida/offline.
+   Tenta o escopo da página; se o servidor só permitir o escopo de
+   assets/, registra nesse escopo mesmo. Falha aqui nunca quebra o jogo. */
+if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js")
+      .catch(function(){ return navigator.serviceWorker.register("sw.js"); })
+      .catch(function(){ /* sem service worker: manifesto + atalho continuam valendo */ });
+  });
+}
+
+/* Salva também ao sair/trocar de app, por segurança */
+window.addEventListener("pagehide", saveProgress);
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden") saveProgress();
+});
+
+/* Início: restaura o progresso salvo neste aparelho, se houver */
+var hadProgress = loadProgress();
+setSpeed(speed, true);
+renderStats();
+renderMap();
+if(hadProgress){
+  toast("Bem-vindo de volta! Progresso restaurado: " + state.xp + " XP · Fase " + state.unlocked + " liberada.");
+}
+</script>
+</body>
+</html>
