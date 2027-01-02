@@ -3,11 +3,10 @@
    Cache do app para abertura rápida/offline quando o navegador permite
    o escopo da página. Navegação é network-first: atualização nova
    sempre entra; o cache só segura a abertura sem internet. */
-var CACHE = "dataeng-quest-v3";
+var CACHE = "dataeng-quest-v4";
 
 function appRoot() {
-  /* O SW mora em assets/; a página fica um nível acima. Se um dia ele
-     for servido da raiz, o escopo já é a raiz do app. */
+  /* O SW mora na raiz do app; o escopo é a raiz. */
   return self.registration.scope.replace(/assets\/$/, "");
 }
 function shellUrls() {
@@ -16,6 +15,9 @@ function shellUrls() {
     root,
     root + "index.html",
     root + "assets/manifest.webmanifest",
+    root + "assets/style.css",
+    root + "assets/content.js",
+    root + "assets/app.js",
     root + "assets/icon-192.png",
     root + "assets/icon-512.png"
   ];
