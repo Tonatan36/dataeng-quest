@@ -348,6 +348,65 @@
   .pair-btn.done{border-color:var(--green);background:rgba(47,191,113,.15);opacity:.75;pointer-events:none}
   .pair-btn.miss{border-color:var(--red);background:rgba(240,82,79,.14)}
   .opt .mono-opt{font-family:"JetBrains Mono",monospace;font-size:.9rem;word-break:break-word}
+
+  /* ---------- Ações da tela inicial: revisão do dia, escuta, frases ---------- */
+  .home-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:680px){
+    .home-actions{grid-template-columns:1fr 1fr}
+    .home-actions .wide{grid-column:1 / -1}
+  }
+  .action-btn{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;transition:border-color .15s ease,transform .15s ease;min-height:76px;
+  }
+  .action-btn:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .action-btn.primary{border-color:var(--green);background:linear-gradient(145deg,rgba(47,191,113,.16),var(--panel))}
+  .action-btn .a-ic{font-size:1.7rem;flex:none;line-height:1}
+  .action-btn b{display:block;font-size:1.05rem;font-weight:900;line-height:1.3}
+  .action-btn small{display:block;color:var(--muted);font-weight:700;line-height:1.45;margin-top:2px}
+  .action-btn .a-badge{
+    margin-left:auto;flex:none;font-size:.74rem;font-weight:900;padding:5px 11px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--yellow);white-space:nowrap;
+  }
+  .action-btn .a-badge.done{color:#7be8ae;border-color:var(--green-d)}
+
+  /* Filtros de frases, velocidades e sessões guiadas */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .filter-btn{
+    padding:9px 17px;border-radius:999px;background:var(--panel);border:2px solid var(--line);
+    font-weight:900;color:var(--muted);min-height:44px;
+  }
+  .filter-btn.on{background:var(--blue);border-color:var(--blue);color:#04182e}
+  .cat-chip{
+    display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--yellow);
+  }
+  .cat-chip.interview{color:#ff9ec4}
+  .use-tip{color:var(--muted);font-weight:700;line-height:1.5;font-size:.92rem}
+  .use-tip b{color:var(--text)}
+  .session-head{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .timer-pill{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;
+    background:var(--panel);border:2px solid var(--yellow);font-weight:900;
+    font-family:"JetBrains Mono",monospace;font-size:1rem;
+  }
+  .timer-pill.low{border-color:var(--red);color:#ff9d9b}
+  .rate-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .rate-btn{
+    padding:9px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);
+    font-weight:900;color:var(--muted);min-height:44px;
+  }
+  .rate-btn.on{background:var(--blue);border-color:var(--blue);color:#04182e}
+  .paused-body{opacity:.45;pointer-events:none}
+  .plan-list{display:grid;gap:10px;margin-top:18px}
+  .plan-item{
+    display:flex;gap:13px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+  }
+  .plan-item .a-ic{font-size:1.4rem;line-height:1.2}
+  .plan-item b{display:block;font-weight:900}
+  .plan-item span{color:var(--muted);font-weight:700;line-height:1.5}
 </style>
 </head>
 <body>
@@ -363,8 +422,8 @@
     <div class="stat" title="Seu nível"><span class="ic" aria-hidden="true">🏅</span><span id="stat-level">Nv 1</span></div>
     <div class="stat" title="Sequência de acertos seguidos"><span class="ic" aria-hidden="true">🔥</span><span id="stat-streak">0</span></div>
     <div class="speed" role="group" aria-label="Velocidade da voz em inglês">
-      <button type="button" id="speed-normal" class="on" aria-pressed="true">1.0x</button>
-      <button type="button" id="speed-slow" aria-pressed="false">0.75x</button>
+      <button type="button" id="speed-slow" class="on" aria-pressed="true" title="Voz devagar, com pausas entre os trechos da frase">🐢 Pausado</button>
+      <button type="button" id="speed-normal" aria-pressed="false" title="Voz em velocidade normal">1.0x</button>
     </div>
   </div>
 </header>
@@ -389,8 +448,33 @@
 
     <!-- Painel: meta de hoje, precisão e domínio do vocabulário -->
     <div class="dash" id="dash" aria-label="Seu progresso"></div>
-    <div class="review-cta">
-      <button type="button" class="btn blue" id="btn-review">🧠 Revisão inteligente — palavras que voltam na hora certa</button>
+
+    <!-- Treinos do dia: revisão de 10 min, escuta com velocidade, frases -->
+    <div class="home-actions">
+      <button type="button" class="action-btn primary wide" id="btn-daily">
+        <span class="a-ic" aria-hidden="true">⏱️</span>
+        <span><b>Revisão do dia · 10 minutos</b>
+        <small>20 itens guiados com timer: palavras fracas, escuta com velocidade e frases de daily/entrevista para repetir em voz alta.</small></span>
+        <span class="a-badge" id="daily-badge">Pendente hoje</span>
+      </button>
+      <button type="button" class="action-btn" id="btn-listen">
+        <span class="a-ic" aria-hidden="true">🎧</span>
+        <span><b>Escuta com velocidade</b>
+        <small>Ouça sem ver o texto, do pausado até 1.5x. Acertou 2 seguidas, a voz acelera.</small></span>
+        <span class="a-badge" id="listen-badge">10 rodadas</span>
+      </button>
+      <button type="button" class="action-btn" id="btn-phrases">
+        <span class="a-ic" aria-hidden="true">💬</span>
+        <span><b>Frases de daily &amp; entrevista</b>
+        <small>30 frases prontas para reunião e processo seletivo, com tradução logo abaixo e áudio em 3 velocidades.</small></span>
+        <span class="a-badge">30 frases</span>
+      </button>
+      <button type="button" class="action-btn wide" id="btn-review">
+        <span class="a-ic" aria-hidden="true">🧠</span>
+        <span><b>Revisão inteligente</b>
+        <small>Repetição espaçada: as palavras que você mais erra voltam primeiro, na hora certa.</small></span>
+        <span class="a-badge">12 cartas</span>
+      </button>
     </div>
 
     <!-- Progresso salvo neste aparelho + instalar como app (PWA) -->
@@ -422,10 +506,13 @@
       <summary>Como usar (celular, PC e Linux/Chrome)</summary>
       <ul>
         <li><strong>Ouvir:</strong> toque no ícone de alto-falante, na palavra em inglês, na frase de exemplo ou no bloco de código. A voz é a do próprio aparelho (inglês americano, en-US).</li>
-        <li><strong>Velocidade:</strong> alterne entre 1.0x (normal) e 0.75x (lento) na barra do topo, ou use o botão “Lento” em cada card.</li>
+        <li><strong>Áudio pausado:</strong> por padrão a voz fala devagar e com pausas entre os trechos da frase (grupos de até 3 palavras), para dar tempo de acompanhar e repetir. Na barra do topo você alterna entre <strong>🐢 Pausado</strong> e <strong>1.0x</strong> (normal, ainda com pausa nas vírgulas e pontos); nos cards, o botão “Pausado” ouve só aquele item assim.</li>
         <li><strong>Estudar antes de jogar:</strong> ao abrir uma fase você vê os cards com a tradução logo abaixo de cada palavra em inglês, da frase de exemplo e do comentário do código, além da pronúncia simplificada. Depois toque em “Começar o desafio”. Nos desafios de escuta e de tradução, a tradução aparece no feedback depois da sua resposta, para não entregar a resposta antes.</li>
         <li><strong>Desafios:</strong> múltipla escolha, escuta (listening), construtor de frases, complete a frase, tradução reversa (português → inglês) e detetive de erros no código. Errar custa 1 coração; com 70% ou mais você avança.</li>
         <li><strong>Revisão inteligente:</strong> inspirada nos apps de repetição espaçada (Anki/LibreLingo). Cada palavra sobe de caixa quando você acerta e volta para a primeira quando erra; as mais fracas reaparecem primeiro — e as que você marcar “ainda não sei” voltam ainda na mesma sessão.</li>
+        <li><strong>Revisão do dia (10 min):</strong> sessão guiada com timer e 20 itens — 8 palavras fracas, 6 escutas (a velocidade sobe do pausado até 1.5x) e 6 frases de daily/entrevista para repetir em voz alta. Dá para pausar; ao terminar, o dia fica marcado como feito e entra na sua sequência de dias.</li>
+        <li><strong>Escuta com velocidade:</strong> 10 rodadas ouvindo sem ver o texto. Escolha a velocidade (pausado, 1.0x, 1.25x ou 1.5x); acertando 2 seguidas a voz acelera sozinha, errando ela desacelera. Quanto mais rápido, mais XP por acerto — e a tradução aparece logo abaixo da frase no feedback.</li>
+        <li><strong>Frases de daily &amp; entrevista:</strong> 30 frases prontas (15 de reunião, 15 de entrevista) com pronúncia simplificada, tradução logo abaixo, dica de quando usar e áudio pausado, normal e rápido. A Fase 5 também ganhou frases novas desse banco.</li>
         <li><strong>Pares rápidos e pronúncia:</strong> dentro de cada fase, ligue palavra e tradução contra o relógio. Nos cards, o botão “Falar” ouve sua voz e confere a pronúncia (se o navegador permitir o microfone).</li>
         <li><strong>Progresso salvo:</strong> XP, fases liberadas, estrelas, caixas de revisão, precisão, sequência de dias e velocidade da voz ficam salvos neste aparelho e voltam quando você reabrir. Em outro celular ou navegador, o progresso começa do zero. “Recomeçar do zero” apaga tudo (pede confirmação com um segundo toque).</li>
         <li><strong>Instalar como app:</strong> use o botão “Instalar no celular” logo abaixo da revisão inteligente e siga o passo a passo do seu aparelho.</li>
@@ -448,6 +535,15 @@
 
   <!-- ======= TELA: PARES RÁPIDOS ======= -->
   <section id="screen-match" class="screen" aria-label="Jogo de pares de vocabulário"></section>
+
+  <!-- ======= TELA: FRASES DE DAILY & ENTREVISTA ======= -->
+  <section id="screen-phrases" class="screen" aria-label="Frases de daily e entrevista"></section>
+
+  <!-- ======= TELA: ESCUTA COM VELOCIDADE ======= -->
+  <section id="screen-listen" class="screen" aria-label="Treino de escuta com velocidade"></section>
+
+  <!-- ======= TELA: REVISÃO DO DIA (10 MINUTOS) ======= -->
+  <section id="screen-daily" class="screen" aria-label="Revisão do dia de dez minutos"></section>
 
 </main>
 
@@ -731,7 +827,25 @@ var PHASES = [
      "# currently learning: SQL and Power BI"],
     ["Could you repeat the question, please?","cúd iú ri-pít dâ qués-tchan, plís","Você poderia repetir a pergunta, por favor?",
      "Could you repeat the question, please? I want to answer correctly.",
-     "# interview phrase: repeat the question"]
+     "# interview phrase: repeat the question"],
+    ["No blockers from my side today.","nôu bló-kers from mái sáid tu-dêi","Sem bloqueios da minha parte hoje.",
+     "No blockers from my side today, the dashboard is on track.",
+     "# daily: no blockers today"],
+    ["I will check and get back to you by end of day.","ái uíl tchéck end guét bék tu iú bái énd óv dêi","Vou verificar e te retorno até o fim do dia.",
+     "I will check the numbers and get back to you by end of day.",
+     "# follow-up: get back by end of day"],
+    ["The numbers don't match the spreadsheet.","dâ nâm-bers dôunt métch dâ spréd-shít","Os números não batem com a planilha.",
+     "The numbers don't match the spreadsheet, so I need to investigate.",
+     "# data check: numbers do not match"],
+    ["I have experience with customer support and data.","ái rév eks-pí-ri-ans uíth câs-to-mer su-pórt end dêi-ta","Tenho experiência com atendimento ao cliente e dados.",
+     "I have experience with customer support and data, and now I study Python and SQL.",
+     "# interview: support and data experience"],
+    ["I'm looking for a junior data analyst position.","áim lú-king fór a djú-ni-or dêi-ta é-na-list po-zí-shan","Estou procurando uma vaga de analista de dados júnior.",
+     "I'm looking for a junior data analyst position, remote or in João Pessoa.",
+     "# interview: junior data analyst position"],
+    ["Thank you for your time and for this opportunity.","thénk iú fór iór táim end fór dhís o-por-tú-ni-ti","Obrigado pelo seu tempo e por esta oportunidade.",
+     "Thank you for your time and for this opportunity. I look forward to the next steps.",
+     "# interview closing: thank you for your time"]
   ],
   quiz:[
     {q:"Na daily, o que você diz para falar do que fez ontem?",
@@ -745,13 +859,23 @@ var PHASES = [
      answer:1, why:"Strength é força/ponto forte. Complete com algo concreto: turning raw data into clear reports."},
     {q:"Você não entendeu a pergunta do entrevistador. O que dizer?",
      options:["I don't know. Bye.","Could you repeat the question, please?","Yesterday, I worked on it.","The data comes from Excel."],
-     answer:1, why:"Pedir para repetir é profissional e comum até entre nativos. Could you... please? é a forma educada de pedir."}
+     answer:1, why:"Pedir para repetir é profissional e comum até entre nativos. Could you... please? é a forma educada de pedir."},
+    {q:"“The numbers don't match the spreadsheet” quer dizer:",
+     options:["Os números combinam com a planilha","Os números não batem com a planilha","A planilha está vazia","Os números são novos"],
+     answer:1, why:"Match é bater/combinar; don't match é não bater. Spreadsheet é planilha — frase de ouro para apontar divergência sem acusar ninguém."},
+    {q:"Como dizer que você busca uma vaga de analista de dados júnior?",
+     options:["I'm looking for a junior data analyst position.","I look the data junior position.","My position is looking data.","I search junior analyst yesterday."],
+     answer:0, why:"I'm looking for... é “estou procurando...” e position é vaga/cargo. Frase pronta para abrir a entrevista ou o LinkedIn."}
   ],
   builder:[
     {tokens:["Yesterday,","I","worked","on","the","sales","dashboard"], pt:"Ontem, eu trabalhei no dashboard de vendas.",
      why:"Abertura clássica da daily: Yesterday, I worked on... Troque o final pelo que você fez de verdade."},
     {tokens:["I","cleaned","the","data","using","Python","and","Pandas"], pt:"Eu limpei os dados usando Python e Pandas.",
-     why:"Using = usando. Frase de entrevista que resume seu processo: ação + dados + ferramentas."}
+     why:"Using = usando. Frase de entrevista que resume seu processo: ação + dados + ferramentas."},
+    {tokens:["No","blockers","from","my","side","today"], pt:"Sem bloqueios da minha parte hoje.",
+     why:"From my side = da minha parte. É o fechamento padrão da daily quando está tudo andando."},
+    {tokens:["I'm","looking","for","a","junior","data","analyst","position"], pt:"Estou procurando uma vaga de analista de dados júnior.",
+     why:"Looking for = procurando. Position é vaga/cargo — troque junior pelo nível quando crescer."}
   ]
 }
 ];
@@ -827,7 +951,19 @@ var TRANSLATIONS = {
   "I'm currently learning SQL and Power BI.":
     { examplePt:"Atualmente estou aprendendo SQL e Power BI para crescer como analista de dados.", codePt:"aprendendo atualmente: SQL e Power BI" },
   "Could you repeat the question, please?":
-    { examplePt:"Você poderia repetir a pergunta, por favor? Quero responder corretamente.", codePt:"frase de entrevista: repetir a pergunta" }
+    { examplePt:"Você poderia repetir a pergunta, por favor? Quero responder corretamente.", codePt:"frase de entrevista: repetir a pergunta" },
+  "No blockers from my side today.":
+    { examplePt:"Sem bloqueios da minha parte hoje, o dashboard está no caminho certo.", codePt:"daily: sem bloqueios hoje" },
+  "I will check and get back to you by end of day.":
+    { examplePt:"Vou verificar os números e te retorno até o fim do dia.", codePt:"retorno: responder até o fim do dia" },
+  "The numbers don't match the spreadsheet.":
+    { examplePt:"Os números não batem com a planilha, então preciso investigar.", codePt:"conferência de dados: os números não batem" },
+  "I have experience with customer support and data.":
+    { examplePt:"Tenho experiência com atendimento ao cliente e dados, e agora estudo Python e SQL.", codePt:"entrevista: experiência em atendimento e dados" },
+  "I'm looking for a junior data analyst position.":
+    { examplePt:"Estou procurando uma vaga de analista de dados júnior, remota ou em João Pessoa.", codePt:"entrevista: vaga de analista de dados júnior" },
+  "Thank you for your time and for this opportunity.":
+    { examplePt:"Obrigado pelo seu tempo e por esta oportunidade. Aguardo os próximos passos.", codePt:"fechamento da entrevista: obrigado pelo seu tempo" }
 };
 
 /* Tradução palavra a palavra dos blocos do construtor de frases */
@@ -841,25 +977,136 @@ var TOKEN_PT = {
   "revenue":"receita", "grew":"cresceu", "percent":"por cento", "this":"este", "month":"mês",
   "pipeline":"fluxo de dados", "every":"toda", "night":"noite",
   "yesterday":"ontem", "i":"eu", "worked":"trabalhei", "on":"no/em", "sales":"vendas", "dashboard":"painel",
-  "cleaned":"limpei", "using":"usando", "python":"linguagem", "and":"e", "pandas":"biblioteca"
+  "cleaned":"limpei", "using":"usando", "python":"linguagem", "and":"e", "pandas":"biblioteca",
+  "no":"sem/nenhum", "blockers":"bloqueios", "from":"da/de", "my":"minha", "side":"parte/lado", "today":"hoje",
+  "im":"estou/eu sou", "looking":"procurando", "for":"por/para", "junior":"júnior", "analyst":"analista", "position":"vaga/cargo"
 };
+
+/* =====================================================================
+   FRASES DE DAILY & ENTREVISTA — banco pronto para reunião e processo
+   seletivo. [categoria, inglês, pronúncia p/ brasileiro, tradução,
+   quando usar] — a tradução aparece sempre logo abaixo do inglês.
+   ===================================================================== */
+var PHRASES = [
+  /* ----- Daily / reunião ----- */
+  ["daily","Good morning, everyone. Let's get started.","gud mór-ning, é-vri-uân. léts guét stár-ted",
+   "Bom dia, pessoal. Vamos começar.","Para abrir a reunião ou a daily."],
+  ["daily","Quick update from my side.","quíck âp-dêit from mái sáid",
+   "Atualização rápida da minha parte.","Para começar a sua fala na daily."],
+  ["daily","I'm working on the sales report today.","áim uâr-king on dâ sêils ri-pórt tu-dêi",
+   "Estou trabalhando no relatório de vendas hoje.","O “hoje” da daily: troque sales report pela sua tarefa."],
+  ["daily","The report is almost ready.","dâ ri-pórt is ól-moust ré-di",
+   "O relatório está quase pronto.","Quando falta só revisar e enviar."],
+  ["daily","I need one more day to finish this task.","ái níd uân mór dêi tu fí-nish dhís tésk",
+   "Preciso de mais um dia para terminar esta tarefa.","Para pedir prazo com honestidade, sem enrolar."],
+  ["daily","There is a problem with the data source.","dhér is a pró-blem uíth dâ dêi-ta sórs",
+   "Há um problema com a fonte de dados.","Para avisar que a origem dos dados falhou."],
+  ["daily","Can someone help me with this query?","kén sâm-uân rélp mi uíth dhís quí-ri",
+   "Alguém pode me ajudar com esta consulta?","Para pedir ajuda sem travar a reunião."],
+  ["daily","Let's schedule a quick call after the daily.","léts ské-djul a quíck cól áf-ter dâ dêi-li",
+   "Vamos agendar uma ligação rápida depois da daily.","Quando o assunto é longo demais para a daily."],
+  ["daily","I shared the updated dashboard in the chat.","ái shérd dâ âp-dêi-ted désh-bord in dâ tchét",
+   "Compartilhei o dashboard atualizado no chat.","Para avisar onde o time encontra a versão nova."],
+  ["daily","The pipeline failed last night, but it's fixed now.","dâ pái-plain fêild lést náit, bât its fíkst náu",
+   "O pipeline falhou ontem à noite, mas já está corrigido.","Problema + solução na mesma frase: o time adora."],
+  ["daily","I have a question about the requirements.","ái rév a qués-tchan a-báut dâ ri-quái-er-ments",
+   "Tenho uma dúvida sobre os requisitos.","Requirements são os requisitos do pedido."],
+  ["daily","I will send the numbers by email after this call.","ái uíl sénd dâ nâm-bers bái í-mêil áf-ter dhís cól",
+   "Vou enviar os números por e-mail depois desta ligação.","Para fechar um compromisso com prazo claro."],
+  /* ----- Entrevista ----- */
+  ["entrevista","I have experience with customer support and data.","ái rév eks-pí-ri-ans uíth câs-to-mer su-pórt end dêi-ta",
+   "Tenho experiência com atendimento ao cliente e dados.","Sua abertura: conecta sua trajetória com a vaga."],
+  ["entrevista","I use Excel, Python and SQL in my projects.","ái iús ék-ssél, pái-thon end és-qui-él in mái pró-djects",
+   "Uso Excel, Python e SQL nos meus projetos.","Liste só o que você realmente usa."],
+  ["entrevista","In my last project, I analyzed sales data.","in mái lést pró-dject, ái é-na-láizd sêils dêi-ta",
+   "No meu último projeto, analisei dados de vendas.","Para contar um projeto concreto do portfólio."],
+  ["entrevista","I created reports to help managers make decisions.","ái cri-êi-ted ri-pórts tu rélp mé-na-djers mêik di-sí-jans",
+   "Criei relatórios para ajudar gestores a tomar decisões.","Mostra impacto de negócio, não só técnica."],
+  ["entrevista","I'm looking for a junior data analyst position.","áim lú-king fór a djú-ni-or dêi-ta é-na-list po-zí-shan",
+   "Estou procurando uma vaga de analista de dados júnior.","Para deixar seu objetivo claro logo no início."],
+  ["entrevista","I learn fast and I like solving problems.","ái lârn fést end ái láik sól-ving pró-blems",
+   "Aprendo rápido e gosto de resolver problemas.","Ponto forte simples e verdadeiro para quem está em transição."],
+  ["entrevista","I'm studying systems analysis and development.","áim stâ-di-ing sís-tems a-ná-li-sis end di-vé-lop-ment",
+   "Estou cursando Análise e Desenvolvimento de Sistemas.","Sua formação atual, sem inventar título."],
+  ["entrevista","I work well in a team and I communicate clearly.","ái uârk uél in a tím end ái co-miú-ni-quêit clír-li",
+   "Trabalho bem em equipe e me comunico com clareza.","Soft skill que toda vaga de dados pede."],
+  ["entrevista","Could you tell me more about the team?","cúd iú tél mi mór a-báut dâ tím",
+   "Você poderia me contar mais sobre a equipe?","Pergunta sua no fim da entrevista: mostra interesse."],
+  ["entrevista","What are the main challenges of this role?","uót ar dâ mêin tché-len-djes óv dhís rôul",
+   "Quais são os principais desafios desta função?","Role é a função/cargo. Outra pergunta forte para o fim."],
+  ["entrevista","When can I expect feedback about the process?","uén kén ái eks-pékt fíd-bék a-báut dâ pró-ssés",
+   "Quando posso esperar um retorno sobre o processo?","Para sair da entrevista sabendo o próximo passo."],
+  ["entrevista","Thank you for your time and for this opportunity.","thénk iú fór iór táim end fór dhís o-por-tú-ni-ti",
+   "Obrigado pelo seu tempo e por esta oportunidade.","Fechamento educado, sempre."],
+  ["entrevista","I'm currently learning SQL and Power BI.","áim câ-rent-li lâr-ning és-qui-él end páuer bi-ái",
+   "Atualmente estou aprendendo SQL e Power BI.","Mostra que você está em evolução constante."],
+  ["entrevista","My strength is turning raw data into clear reports.","mái strénth is târ-ning ró dêi-ta ín-tu clír ri-pórts",
+   "Meu ponto forte é transformar dados brutos em relatórios claros.","Resposta pronta para “qual é o seu ponto forte?”."],
+  ["entrevista","Could you repeat the question, please?","cúd iú ri-pít dâ qués-tchan, plís",
+   "Você poderia repetir a pergunta, por favor?","Quando não entender: pedir para repetir é profissional."],
+  ["daily","No blockers from my side today.","nôu bló-kers from mái sáid tu-dêi",
+   "Sem bloqueios da minha parte hoje.","Fechamento padrão da daily quando está tudo andando."],
+  ["daily","I will check and get back to you by end of day.","ái uíl tchéck end guét bék tu iú bái énd óv dêi",
+   "Vou verificar e te retorno até o fim do dia.","Quando você não tem a resposta na hora, mas assume o prazo."],
+  ["daily","The numbers don't match the spreadsheet.","dâ nâm-bers dôunt métch dâ spréd-shít",
+   "Os números não batem com a planilha.","Para apontar divergência nos dados sem acusar ninguém."]
+];
 
 /* =====================================================================
    VOZ (Text-to-Speech en-US) + SONS DE FEEDBACK
    ===================================================================== */
-var speed = 1.0; /* 1.0 normal | 0.75 lento — alternado na barra do topo */
+var speed = 0.75; /* padrão pausado | 1.0 normal — alternado na barra do topo */
+var speakSeq = 0; /* cancela os trechos anteriores ao tocar em outro áudio */
+
+/* Quebra o texto em trechos para falar pausadamente:
+   - modo pausado (0.75x): grupos de até 3 palavras, com pausa entre eles
+   - modo normal: pausa natural nas vírgulas e nos pontos */
+function speakChunks(text, paused){
+  var clean = String(text).replace(/\s+/g, " ").trim();
+  if(!clean) return [];
+  if(paused){
+    var words = clean.split(" ");
+    if(words.length <= 2) return [clean];
+    var groups = [];
+    for(var i=0;i<words.length;i+=3) groups.push(words.slice(i, i+3).join(" "));
+    return groups;
+  }
+  var parts = clean.match(/[^.!?,;]+[.!?,;]?/g) || [clean];
+  return parts.map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+}
 
 function speak(text, rate){
   if(!("speechSynthesis" in window)){ toast("Este navegador não tem voz (speechSynthesis). Tente o Chrome."); return; }
+  var r = rate || speed;
+  var paused = r <= 0.75; /* lento = pausado, trecho por trecho */
+  var chunks = speakChunks(text, paused);
+  if(chunks.length === 0) return;
+  var seq = ++speakSeq;
   window.speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = rate || speed;
   var voices = window.speechSynthesis.getVoices();
+  var voice = null;
   for(var i=0;i<voices.length;i++){
-    if(voices[i].lang && voices[i].lang.replace("_","-").toLowerCase().indexOf("en-us") === 0){ u.voice = voices[i]; break; }
+    if(voices[i].lang && voices[i].lang.replace("_","-").toLowerCase().indexOf("en-us") === 0){ voice = voices[i]; break; }
   }
-  window.speechSynthesis.speak(u);
+  function speakNext(idx){
+    if(seq !== speakSeq || idx >= chunks.length) return;
+    var u = new SpeechSynthesisUtterance(chunks[idx]);
+    u.lang = "en-US";
+    /* Frase longa em velocidade normal também desacelera um pouco */
+    u.rate = paused ? Math.min(r, 0.8) : (chunks.join(" ").split(" ").length > 6 ? r * 0.92 : r);
+    if(voice) u.voice = voice;
+    var advanced = false;
+    function advance(){
+      if(advanced) return;
+      advanced = true;
+      if(seq === speakSeq && idx < chunks.length - 1)
+        setTimeout(function(){ speakNext(idx + 1); }, paused ? 450 : 260);
+    }
+    u.onend = advance;
+    u.onerror = advance;
+    window.speechSynthesis.speak(u);
+  }
+  speakNext(0);
 }
 if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); }; }
 
@@ -911,7 +1158,10 @@ var state = {
   xpToday: 0,         /* XP ganho hoje, para a meta diária */
   xpDate: "",         /* dia (AAAA-MM-DD local) ao qual xpToday se refere */
   dayStreak: 0,       /* dias seguidos estudando */
-  lastStudyDate: ""   /* último dia com XP ganho */
+  lastStudyDate: "",  /* último dia com XP ganho */
+  dailyDoneDate: "",  /* último dia em que a revisão de 10 min foi concluída */
+  dailySessions: 0,   /* total de revisões do dia concluídas */
+  listenBestSpeed: 0  /* maior velocidade já acertada no treino de escuta */
 };
 var DAILY_GOAL_XP = 100; /* meta de XP por dia mostrada no painel */
 
@@ -965,6 +1215,8 @@ function saveProgress(){
       totalAnswered: state.totalAnswered, totalCorrect: state.totalCorrect,
       xpToday: state.xpToday, xpDate: state.xpDate,
       dayStreak: state.dayStreak, lastStudyDate: state.lastStudyDate,
+      dailyDoneDate: state.dailyDoneDate, dailySessions: state.dailySessions,
+      listenBestSpeed: state.listenBestSpeed,
       speed: speed, savedAt: new Date().toISOString()
     }));
     saveFailed = false;
@@ -993,7 +1245,13 @@ function loadProgress(){
   state.xpDate = typeof data.xpDate === "string" ? data.xpDate : "";
   state.dayStreak = clampInt(data.dayStreak, 0, 100000);
   state.lastStudyDate = typeof data.lastStudyDate === "string" ? data.lastStudyDate : "";
+  state.dailyDoneDate = /^\d{4}-\d{2}-\d{2}$/.test(data.dailyDoneDate || "") ? data.dailyDoneDate : "";
+  state.dailySessions = clampInt(data.dailySessions, 0, 100000);
+  state.listenBestSpeed = [0, 0.75, 1, 1.25, 1.5].indexOf(data.listenBestSpeed) !== -1 ? data.listenBestSpeed : 0;
   if(data.speed === 0.75 || data.speed === 1) speed = data.speed;
+  /* Progresso antigo (antes do áudio pausado): cai no pausado uma vez;
+     depois disso, a velocidade escolhida na barra do topo é respeitada */
+  if(data.dailySessions === undefined) speed = 0.75;
 
   state.results = {};
   if(data.results && typeof data.results === "object"){
@@ -1087,13 +1345,31 @@ function renderDash(){
   });
   var acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) + "%" : "—";
   var goalPct = Math.min(100, Math.round((state.xpToday / DAILY_GOAL_XP) * 100));
+  var dailyDone = state.dailyDoneDate === todayKey();
   dash.innerHTML =
     '<div class="dash-card"><b>' + state.xpToday + ' / ' + DAILY_GOAL_XP + ' XP</b><span>META DE HOJE' +
-      (state.dayStreak > 0 ? ' · 🔥 ' + state.dayStreak + (state.dayStreak === 1 ? ' DIA' : ' DIAS') : '') + '</span>' +
+      (state.dayStreak > 0 ? ' · 🔥 ' + state.dayStreak + (state.dayStreak === 1 ? ' DIA' : ' DIAS') : '') +
+      ' · REVISÃO 10 MIN ' + (dailyDone ? '✓ FEITA' : 'PENDENTE') + '</span>' +
       '<div class="goal-bar"><i style="width:' + goalPct + '%"></i></div></div>' +
     '<div class="dash-card"><b>' + acc + '</b><span>PRECISÃO (' + state.totalCorrect + '/' + state.totalAnswered + ')</span></div>' +
     '<div class="dash-card"><b>' + mastered + ' 🏆</b><span>PALAVRAS DOMINADAS</span></div>' +
     '<div class="dash-card"><b>' + toReview + ' 🧠</b><span>PARA REVISAR' + (seen ? "" : " · jogue uma fase") + '</span></div>';
+  renderHomeStatus();
+}
+/* Selos dos treinos na tela inicial: revisão do dia e recorde de escuta */
+function renderHomeStatus(){
+  var dailyBadge = document.getElementById("daily-badge");
+  var listenBadge = document.getElementById("listen-badge");
+  if(dailyBadge){
+    var done = state.dailyDoneDate === todayKey();
+    dailyBadge.textContent = done ? "✓ Feita hoje" : "Pendente hoje";
+    dailyBadge.classList.toggle("done", done);
+  }
+  if(listenBadge){
+    listenBadge.textContent = state.listenBestSpeed > 0
+      ? "Recorde " + state.listenBestSpeed + "x"
+      : "10 rodadas";
+  }
 }
 var toastTimer = null;
 function toast(msg){
@@ -1209,7 +1485,7 @@ function renderStudy(){
       '</div></div>' +
       '<div class="listen-row">' +
         '<button type="button" class="listen" data-say="' + esc(en) + '" data-rate="1">' + SPK + ' Ouvir</button>' +
-        '<button type="button" class="listen slow" data-say="' + esc(en) + '" data-rate="0.75">' + SPK + ' Lento 0.75x</button>' +
+        '<button type="button" class="listen slow" data-say="' + esc(en) + '" data-rate="0.75">' + SPK + ' 🐢 Pausado</button>' +
         '<button type="button" class="listen mic" data-speak-check="' + esc(en) + '" data-phase="' + p.id + '" title="Fale a palavra e o app confere sua pronúncia">🎤 Falar</button>' +
       '</div>' +
       masteryHtml(p.id, en) +
@@ -1315,12 +1591,13 @@ function buildQueue(p){
   var ed = ERROR_DETECTIVE[p.id];
   var detective = { type:"detective", q:"Detetive de erros: qual linha tem o problema (ou merece sua atenção)?",
     options:ed.lines, answer:ed.answer, why:ed.why, monoOptions:true };
-  /* Quiz gira entre as 4 perguntas a cada tentativa */
+  /* Quiz e construtor giram entre todas as perguntas a cada tentativa */
   var quizAll = p.quiz.map(function(q){ return {type:"quiz", q:q.q, code:q.code||null, options:q.options, answer:q.answer, why:q.why}; });
-  var quiz = [quizAll[attempt % 4], quizAll[(attempt+2) % 4]];
-  var builder = p.builder.map(function(b, i){
+  var quiz = [quizAll[attempt % quizAll.length], quizAll[(attempt+2) % quizAll.length]];
+  var builderAll = p.builder.map(function(b, i){
     return { type:"builder", tokens:b.tokens, shuffled:shuffleSeeded(b.tokens, p.id*17 + i*31 + 7 + attempt*13), pt:b.pt, why:b.why };
   });
+  var builder = [builderAll[attempt % builderAll.length], builderAll[(attempt+1) % builderAll.length]];
   /* 9 desafios misturando os 6 tipos */
   return [quiz[0], listening[0], fill, builder[0], detective, reverse, quiz[1], builder[1], listening[1]];
 }
@@ -1377,7 +1654,7 @@ function renderQuestion(){
         '<span class="spk" aria-hidden="true">' + SPK + '</span>' +
         '<span><b>Toque para ouvir</b><span>Pode repetir quantas vezes quiser</span></span></button>' +
       '<div class="listen-row" style="margin-top:12px">' +
-        '<button type="button" class="listen slow" data-say="' + esc(item.say) + '" data-rate="0.75">' + SPK + ' Ouvir devagar (0.75x)</button></div>' +
+        '<button type="button" class="listen slow" data-say="' + esc(item.say) + '" data-rate="0.75">' + SPK + ' Ouvir pausado, trecho por trecho</button></div>' +
       optionsHtml(item);
   }else{ /* builder */
     body = '<div class="qtype">Construtor de frases</div>' +
@@ -1567,7 +1844,7 @@ function renderResult(finished){
       : "Você atingiu " + pct + "%. Continue revisando para pegar as 3 estrelas.";
   }else if(!finished){
     title = "Sem corações 💔";
-    msg = "Você acertou " + state.correct + " de " + total + " antes de perder os 3 corações. Volte aos cards de estudo, ouça cada palavra devagar e tente de novo — errar aqui é o treino.";
+    msg = "Você acertou " + state.correct + " de " + total + " antes de perder os 3 corações. Volte aos cards de estudo, ouça cada palavra no modo pausado e tente de novo — errar aqui é o treino.";
   }else{
     title = "Quase lá!";
     msg = "Você fez " + pct + "% e precisa de pelo menos 70% para avançar. Revise os cards e tente novamente.";
@@ -1646,7 +1923,7 @@ function renderReviewCard(revealed){
       '<div class="fphon">/' + esc(v[1]) + '/</div>' +
       '<div class="listen-row" style="justify-content:center;margin-top:14px">' +
         '<button type="button" class="listen" data-say="' + esc(v[0]) + '" data-rate="1">' + SPK + ' Ouvir</button>' +
-        '<button type="button" class="listen slow" data-say="' + esc(v[0]) + '" data-rate="0.75">' + SPK + ' Lento</button>' +
+        '<button type="button" class="listen slow" data-say="' + esc(v[0]) + '" data-rate="0.75">' + SPK + ' 🐢 Pausado</button>' +
         '<button type="button" class="listen mic" data-speak-check="' + esc(v[0]) + '" data-phase="' + p.id + '">🎤 Falar</button>' +
       '</div>' +
       (revealed
@@ -1680,7 +1957,10 @@ function renderReviewCard(revealed){
     });
   }
 }
-function goMap(){ renderMap(); renderStats(); showScreen("screen-map"); }
+function goMap(){
+  if(typeof stopDailyTimer === "function") stopDailyTimer();
+  renderMap(); renderStats(); showScreen("screen-map");
+}
 
 /* =====================================================================
    PARES RÁPIDOS — vocabulary pairs (FreeLingo/Lexora)
@@ -1765,6 +2045,567 @@ function startMatch(){
 }
 
 /* =====================================================================
+   FRASES, ESCUTA COM VELOCIDADE E REVISÃO DO DIA (10 MIN)
+   Pools unificados de vocabulário (fases liberadas) + frases prontas.
+   ===================================================================== */
+function shuffleRandom(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random() * (i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function seedFromString(s){
+  var h = 7;
+  for(var i=0;i<s.length;i++) h = (h * 31 + s.charCodeAt(i)) % 233280;
+  return h;
+}
+function vocabPool(){
+  var pool = [];
+  PHASES.forEach(function(p){
+    if(p.id > state.unlocked) return;
+    p.vocab.forEach(function(v){
+      pool.push({ en:v[0], phon:v[1], pt:v[2], phaseId:p.id, vocabEn:v[0], v:v, box:getBox(p.id, v[0]) });
+    });
+  });
+  return pool;
+}
+function phrasePool(){
+  return PHRASES.map(function(f){
+    return { en:f[1], phon:f[2], pt:f[3], cat:f[0], use:f[4], phaseId:5, vocabEn:null };
+  });
+}
+function combinedPool(){
+  var seen = {}, pool = [];
+  vocabPool().concat(phrasePool()).forEach(function(item){
+    var key = item.en.toLowerCase();
+    if(seen[key]) return; /* frase que também está na Fase 5 entra uma vez só */
+    seen[key] = true;
+    pool.push(item);
+  });
+  return pool;
+}
+function makeOptions(pool, item){
+  var wrong = shuffleRandom(pool.filter(function(x){
+    return x.en !== item.en && x.pt !== item.pt;
+  })).slice(0, 3).map(function(x){ return x.pt; });
+  var pos = Math.floor(Math.random() * 4);
+  var options = wrong.slice();
+  options.splice(pos, 0, item.pt);
+  return { options:options, answer:pos };
+}
+function xpForSpeed(rate){
+  return rate <= 0.75 ? 5 : rate <= 1 ? 8 : rate <= 1.25 ? 12 : 15;
+}
+function rateLabel(rate){
+  return rate <= 0.75 ? "🐢 Pausado" : rate + "x";
+}
+/* Linha de áudio padrão: pausado, normal, rápido e falar */
+function listenRowHtml(en, phaseId){
+  return '<div class="listen-row">' +
+    '<button type="button" class="listen slow" data-say="' + esc(en) + '" data-rate="0.75">' + SPK + ' 🐢 Pausado</button>' +
+    '<button type="button" class="listen" data-say="' + esc(en) + '" data-rate="1">' + SPK + ' Ouvir 1.0x</button>' +
+    '<button type="button" class="listen" data-say="' + esc(en) + '" data-rate="1.25">' + SPK + ' Rápido 1.25x</button>' +
+    '<button type="button" class="listen mic" data-speak-check="' + esc(en) + '" data-phase="' + phaseId + '" title="Fale a frase e o app confere sua pronúncia">🎤 Falar</button>' +
+  '</div>';
+}
+
+/* ---------- Tela: frases de daily & entrevista ---------- */
+var phraseFilter = "todas";
+function renderPhrases(keepScroll){
+  var dailyCount = PHRASES.filter(function(f){ return f[0] === "daily"; }).length;
+  var interviewCount = PHRASES.length - dailyCount;
+  var filters = [
+    ["todas", "Todas (" + PHRASES.length + ")"],
+    ["daily", "💬 Daily / reunião (" + dailyCount + ")"],
+    ["entrevista", "🎤 Entrevista (" + interviewCount + ")"]
+  ];
+  var cards = PHRASES.filter(function(f){
+    return phraseFilter === "todas" || f[0] === phraseFilter;
+  }).map(function(f){
+    return '<article class="vcard">' +
+      '<span><span class="cat-chip' + (f[0] === "entrevista" ? " interview" : "") + '">' +
+        (f[0] === "entrevista" ? "🎤 Entrevista" : "💬 Daily") + '</span></span>' +
+      '<div class="word-row"><div>' +
+        '<button type="button" class="word" data-say="' + esc(f[1]) + '" data-rate="0.75" title="Toque para ouvir pausado">' + esc(f[1]) + '</button>' +
+        '<div class="pt">' + esc(f[3]) + '</div>' +
+        '<div class="phon">/' + esc(f[2]) + '/</div>' +
+      '</div></div>' +
+      listenRowHtml(f[1], 5) +
+      '<p class="use-tip"><b>Quando usar:</b> ' + esc(f[4]) + '</p>' +
+    '</article>';
+  }).join("");
+
+  document.getElementById("screen-phrases").innerHTML =
+    '<button type="button" class="back" id="phrases-back">← Voltar ao mapa</button>' +
+    '<div class="screen-head"><div class="kicker" style="color:#ff6b9d">Daily &amp; entrevista</div>' +
+    '<h2>Frases prontas para falar</h2>' +
+    '<p>Toque na frase para ouvir <strong>pausado, trecho por trecho</strong> — a tradução fica sempre logo abaixo. Repita em voz alta depois de cada áudio e use o botão Falar para conferir a pronúncia.</p></div>' +
+    '<div class="filter-row" role="group" aria-label="Filtrar frases">' +
+      filters.map(function(f){
+        return '<button type="button" class="filter-btn' + (phraseFilter === f[0] ? " on" : "") +
+          '" data-filter="' + f[0] + '" aria-pressed="' + (phraseFilter === f[0]) + '">' + f[1] + '</button>';
+      }).join("") +
+    '</div>' +
+    '<div class="cards">' + cards + '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="phrases-daily">⏱️ Fazer a revisão do dia (10 min)</button>' +
+    '<button type="button" class="btn ghost" id="phrases-listen">🎧 Treinar escuta com velocidade</button></div>';
+
+  document.getElementById("phrases-back").addEventListener("click", goMap);
+  document.getElementById("phrases-daily").addEventListener("click", startDaily);
+  document.getElementById("phrases-listen").addEventListener("click", startListen);
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      phraseFilter = btn.getAttribute("data-filter");
+      renderPhrases(true);
+    });
+  });
+  if(keepScroll){
+    document.querySelectorAll(".screen").forEach(function(x){ x.classList.remove("active"); });
+    document.getElementById("screen-phrases").classList.add("active");
+  }else{
+    showScreen("screen-phrases");
+  }
+}
+
+/* ---------- Tela: escuta com velocidade (adaptativa) ---------- */
+var LISTEN_RATES = [0.75, 1, 1.25, 1.5];
+var listenSession = null;
+
+function startListen(){
+  var pool = combinedPool();
+  var vocab = shuffleRandom(vocabPool());
+  var phrases = shuffleRandom(phrasePool());
+  var picked = shuffleRandom(vocab.slice(0, 5).concat(phrases.slice(0, 5)));
+  listenSession = {
+    items: picked.map(function(item){
+      var o = makeOptions(pool, item);
+      return { en:item.en, pt:item.pt, phon:item.phon, phaseId:item.phaseId,
+               vocabEn:item.vocabEn, options:o.options, answer:o.answer };
+    }),
+    idx:0, correct:0, xp:0, run:0, rateIdx:1, answered:false
+  };
+  showScreen("screen-listen");
+  renderListenItem(true);
+}
+function renderListenItem(autoplay){
+  var s = listenSession;
+  if(s.idx >= s.items.length){ renderListenSummary(); return; }
+  s.answered = false;
+  var item = s.items[s.idx];
+  var rate = LISTEN_RATES[s.rateIdx];
+  var pct = Math.round((s.idx / s.items.length) * 100);
+  document.getElementById("screen-listen").innerHTML =
+    '<button type="button" class="back" id="listen-back">← Voltar ao mapa</button>' +
+    '<div class="screen-head"><div class="kicker" style="color:var(--blue)">🎧 Escuta com velocidade</div>' +
+    '<h2>Ouça sem ver o texto</h2>' +
+    '<p>Rodada ' + (s.idx+1) + ' de ' + s.items.length + ' · acertos: ' + s.correct +
+      ' · velocidade atual: <strong>' + rateLabel(rate) + '</strong> (vale ' + xpForSpeed(rate) + ' XP)' +
+      (state.listenBestSpeed > 0 ? ' · seu recorde: ' + rateLabel(state.listenBestSpeed) : '') + '</p></div>' +
+    '<div class="progress" style="margin-top:14px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="rate-row" role="group" aria-label="Velocidade da escuta">' +
+      LISTEN_RATES.map(function(r, i){
+        return '<button type="button" class="rate-btn' + (i === s.rateIdx ? " on" : "") +
+          '" data-rate-idx="' + i + '" aria-pressed="' + (i === s.rateIdx) + '">' + rateLabel(r) + '</button>';
+      }).join("") +
+    '</div>' +
+    '<button type="button" class="big-listen" data-say="' + esc(item.en) + '" data-rate="' + rate + '">' +
+      '<span class="spk" aria-hidden="true">' + SPK + '</span>' +
+      '<span><b>Toque para ouvir em ' + rateLabel(rate) + '</b>' +
+      '<span>Pode repetir quantas vezes quiser · acertou 2 seguidas, acelera</span></span></button>' +
+    '<div class="options">' + item.options.map(function(opt, i){
+        return '<button type="button" class="opt" data-listen-opt="' + i + '">' +
+          '<span class="letter">' + "ABCD"[i] + '</span><span>' + esc(opt) + '</span></button>';
+      }).join("") + '</div>' +
+    '<div class="feedback" id="listen-feedback" aria-live="polite"></div>';
+
+  document.getElementById("listen-back").addEventListener("click", goMap);
+  document.querySelectorAll("[data-rate-idx]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(s.answered) return;
+      s.rateIdx = Number(btn.getAttribute("data-rate-idx"));
+      renderListenItem(true);
+    });
+  });
+  document.querySelectorAll("[data-listen-opt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(s.answered) return;
+      s.answered = true;
+      var chosen = Number(btn.getAttribute("data-listen-opt"));
+      var ok = chosen === item.answer;
+      var rateNow = LISTEN_RATES[s.rateIdx];
+      document.querySelectorAll("[data-listen-opt]").forEach(function(b){
+        b.disabled = true;
+        var i = Number(b.getAttribute("data-listen-opt"));
+        if(i === item.answer) b.classList.add("correct");
+        else if(i === chosen) b.classList.add("wrong");
+      });
+      state.totalAnswered++;
+      var gained = 0, speedMsg = "";
+      if(ok){
+        state.totalCorrect++;
+        s.correct++;
+        s.run++;
+        gained = xpForSpeed(rateNow);
+        s.xp += gained;
+        state.xp += gained;
+        if(rateNow > state.listenBestSpeed) state.listenBestSpeed = rateNow;
+        if(item.vocabEn) bumpBox(item.phaseId, item.vocabEn, 1);
+        soundOk();
+        if(s.run >= 2 && s.rateIdx < LISTEN_RATES.length - 1){
+          s.rateIdx++;
+          s.run = 0;
+          speedMsg = " 🚀 Velocidade subiu para " + rateLabel(LISTEN_RATES[s.rateIdx]) + " na próxima!";
+        }
+      }else{
+        s.run = 0;
+        if(item.vocabEn) bumpBox(item.phaseId, item.vocabEn, -5);
+        soundNo();
+        if(s.rateIdx > 0){
+          s.rateIdx--;
+          speedMsg = " 🐢 A próxima vai mais devagar: " + rateLabel(LISTEN_RATES[s.rateIdx]) + ".";
+        }
+      }
+      renderStats();
+      speak(item.en, 0.75); /* repete pausado para fixar */
+      var last = s.idx === s.items.length - 1;
+      var fb = document.getElementById("listen-feedback");
+      fb.className = "feedback show " + (ok ? "ok" : "no");
+      fb.innerHTML =
+        '<h3>' + (ok ? "✓ Correto em " + rateLabel(rateNow) + "! +" + gained + " XP" : "✗ Não foi dessa vez") + '</h3>' +
+        '<p><strong>' + esc(item.en) + '</strong> <span style="color:var(--yellow)">/' + esc(item.phon) + '/</span>' +
+          translationLine(item.pt) + esc(speedMsg) + '</p>' +
+        '<button type="button" class="btn" id="listen-next">' + (last ? "Ver resultado" : "Próxima rodada →") + '</button>';
+      document.getElementById("listen-next").addEventListener("click", function(){
+        s.idx++;
+        renderListenItem(true);
+        window.scrollTo(0,0);
+      });
+      fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  });
+  if(autoplay) speak(item.en, rate);
+}
+function renderListenSummary(){
+  var s = listenSession;
+  var msg = s.correct >= 8
+    ? "Escuta afiada! Você já acompanha frase de daily e entrevista sem precisar ler."
+    : s.correct >= 5
+      ? "Bom caminho: repita no modo pausado as que errou e tente acelerar de novo."
+      : "Comece pelo modo pausado, repita cada frase em voz alta e suba a velocidade aos poucos.";
+  document.getElementById("screen-listen").innerHTML =
+    '<button type="button" class="back" id="listen-back">← Voltar ao mapa</button>' +
+    '<div class="result"><div class="big-stars">' + (s.correct >= 8 ? "★★★" : s.correct >= 5 ? "★★" : "★") + '</div>' +
+    '<h2>Escuta concluída: ' + s.correct + ' de ' + s.items.length + '</h2>' +
+    '<p>' + esc(msg) + '</p>' +
+    '<div class="result-stats">' +
+      '<div class="rstat"><b>+' + s.xp + ' XP</b><span>NESTE TREINO</span></div>' +
+      '<div class="rstat"><b>' + (state.listenBestSpeed > 0 ? rateLabel(state.listenBestSpeed) : "—") + '</b><span>RECORDE DE VELOCIDADE</span></div>' +
+      '<div class="rstat"><b>' + state.xp + ' XP</b><span>TOTAL · NÍVEL ' + levelInfo(state.xp).n + '</span></div>' +
+    '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="listen-again">↺ Treinar de novo</button>' +
+    '<button type="button" class="btn ghost" id="listen-daily">⏱️ Revisão do dia (10 min)</button></div>' +
+    '<div class="cta-row"><button type="button" class="btn ghost" id="listen-map">Voltar ao mapa</button></div></div>';
+  beep([660, 880, 1100]);
+  document.getElementById("listen-back").addEventListener("click", goMap);
+  document.getElementById("listen-map").addEventListener("click", goMap);
+  document.getElementById("listen-again").addEventListener("click", startListen);
+  document.getElementById("listen-daily").addEventListener("click", startDaily);
+}
+
+/* ---------- Tela: revisão do dia — sessão guiada de 10 minutos ---------- */
+var dailySession = null;
+
+function buildDailyItems(){
+  var seed = seedFromString(todayKey());
+  var pool = combinedPool();
+  /* 8 palavras mais fracas (caixa menor primeiro), girando a cada dia */
+  var vocab = shuffleSeeded(vocabPool(), seed);
+  vocab.sort(function(a, b){ return a.box - b.box; });
+  var flash = vocab.slice(0, 8).map(function(item){
+    return { kind:"flash", en:item.en, pt:item.pt, phon:item.phon, phaseId:item.phaseId, v:item.v };
+  });
+  var flashEns = {};
+  flash.forEach(function(f){ flashEns[f.en] = true; });
+  /* 6 escutas: 3 palavras + 3 frases, velocidade subindo do pausado ao 1.5x */
+  var listenVocab = shuffleSeeded(vocabPool().filter(function(x){ return !flashEns[x.en]; }), seed + 11).slice(0, 3);
+  var listenPhrases = shuffleSeeded(phrasePool(), seed + 23).slice(0, 3);
+  var rates = [0.75, 0.75, 1, 1, 1.25, 1.5];
+  var listen = shuffleSeeded(listenVocab.concat(listenPhrases), seed + 37).map(function(item, i){
+    var o = makeOptions(pool, item);
+    return { kind:"dlisten", en:item.en, pt:item.pt, phon:item.phon, phaseId:item.phaseId,
+             vocabEn:item.vocabEn, rate:rates[i], options:o.options, answer:o.answer };
+  });
+  /* 6 frases para repetir em voz alta: 3 de daily + 3 de entrevista */
+  var phrases = shuffleSeeded(phrasePool().filter(function(x){ return x.cat === "daily"; }), seed + 41).slice(0, 3)
+    .concat(shuffleSeeded(phrasePool().filter(function(x){ return x.cat === "entrevista"; }), seed + 53).slice(0, 3));
+  phrases = shuffleSeeded(phrases, seed + 67).map(function(item){
+    return { kind:"phrase", en:item.en, pt:item.pt, phon:item.phon, cat:item.cat, use:item.use };
+  });
+  /* Intercala os três tipos: palavra, escuta, frase, palavra... */
+  var items = [], queues = [flash, listen, phrases], added = true;
+  while(added){
+    added = false;
+    queues.forEach(function(q){
+      if(q.length){ items.push(q.shift()); added = true; }
+    });
+  }
+  return items;
+}
+function startDaily(){
+  stopDailyTimer();
+  dailySession = null;
+  var done = state.dailyDoneDate === todayKey();
+  document.getElementById("screen-daily").innerHTML =
+    '<button type="button" class="back" id="daily-back">← Voltar ao mapa</button>' +
+    '<div class="screen-head"><div class="kicker" style="color:var(--green)">⏱️ Revisão do dia</div>' +
+    '<h2>10 minutos, todo dia</h2>' +
+    '<p>' + (done
+      ? "Você já fez a revisão de hoje ✓ — pode refazer para fixar ainda mais (o conjunto de hoje é o mesmo)."
+      : "Sessão guiada com timer: 20 itens em cerca de 30 segundos cada. O áudio fala pausado, trecho por trecho, para você repetir junto.") +
+    (state.dayStreak > 0 ? ' Sequência atual: 🔥 ' + state.dayStreak + (state.dayStreak === 1 ? " dia." : " dias.") : "") +
+    '</p></div>' +
+    '<div class="plan-list">' +
+      '<div class="plan-item"><span class="a-ic">🧠</span><span><b>8 palavras fracas</b><span>As que estão nas caixas mais baixas da repetição espaçada.</span></span></div>' +
+      '<div class="plan-item"><span class="a-ic">🎧</span><span><b>6 escutas com velocidade</b><span>Começa no pausado e sobe até 1.5x, sem ver o texto.</span></span></div>' +
+      '<div class="plan-item"><span class="a-ic">💬</span><span><b>6 frases de daily &amp; entrevista</b><span>Ouça pausado, repita em voz alta e confira com o botão Falar.</span></span></div>' +
+    '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="daily-start">▶ ' +
+      (done ? "Refazer a revisão de hoje" : "Começar os 10 minutos") + '</button></div>' +
+    '<p class="qsub">Dá para pausar o timer quando precisar. Se sair no meio, o XP já ganho fica salvo, mas o dia só marca como feito ao concluir.</p>';
+  document.getElementById("daily-back").addEventListener("click", goMap);
+  document.getElementById("daily-start").addEventListener("click", beginDaily);
+  showScreen("screen-daily");
+}
+function beginDaily(){
+  dailySession = {
+    items: buildDailyItems(), idx:0, correct:0, xp:0,
+    secondsLeft: 600, paused:false, finished:false, timer:null, answered:false
+  };
+  dailySession.timer = setInterval(tickDaily, 1000);
+  renderDailyItem();
+}
+function stopDailyTimer(){
+  if(dailySession && dailySession.timer){
+    clearInterval(dailySession.timer);
+    dailySession.timer = null;
+  }
+}
+function formatClock(secs){
+  var m = Math.floor(secs / 60), s = secs % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+function tickDaily(){
+  var s = dailySession;
+  if(!s || s.paused || s.finished) return;
+  s.secondsLeft--;
+  var pill = document.getElementById("daily-timer");
+  if(pill){
+    pill.textContent = "⏱️ " + formatClock(Math.max(0, s.secondsLeft));
+    pill.classList.toggle("low", s.secondsLeft <= 60);
+  }
+  if(s.secondsLeft <= 0) finishDaily(true);
+}
+function pauseDaily(auto){
+  var s = dailySession;
+  if(!s || s.finished || s.paused) return;
+  s.paused = true;
+  var btn = document.getElementById("daily-pause");
+  if(btn) btn.textContent = "▶ Continuar";
+  var body = document.getElementById("daily-body");
+  if(body) body.classList.add("paused-body");
+  if(auto) toast("Revisão pausada enquanto você estava fora do app. Toque em Continuar.");
+}
+function advanceDaily(){
+  dailySession.idx++;
+  renderDailyItem();
+  window.scrollTo(0,0);
+}
+function renderDailyItem(){
+  var s = dailySession;
+  if(!s) return;
+  if(s.idx >= s.items.length){ finishDaily(false); return; }
+  s.answered = false;
+  var item = s.items[s.idx];
+  var pct = Math.round((s.idx / s.items.length) * 100);
+  var labels = { flash:"🧠 Palavra fraca", dlisten:"🎧 Escuta com velocidade", phrase:"💬 Frase para repetir" };
+  var body = "";
+
+  if(item.kind === "flash"){
+    body = '<div class="flash">' +
+      '<button type="button" class="fword" data-say="' + esc(item.en) + '" data-rate="0.75" title="Toque para ouvir pausado">' + esc(item.en) + '</button>' +
+      '<div class="fphon">/' + esc(item.phon) + '/</div>' +
+      '<div style="margin-top:14px;display:flex;justify-content:center">' + listenRowHtml(item.en, item.phaseId) + '</div>' +
+      '<div id="daily-reveal"></div>' +
+      '<div class="grade-row" id="daily-grade">' +
+        '<button type="button" class="btn blue" id="daily-show">Mostrar a tradução</button></div>' +
+    '</div>';
+  }else if(item.kind === "dlisten"){
+    body = '<h2 class="qtitle">Ouça em ' + rateLabel(item.rate) + ' e escolha a tradução</h2>' +
+      '<button type="button" class="big-listen" data-say="' + esc(item.en) + '" data-rate="' + item.rate + '">' +
+        '<span class="spk" aria-hidden="true">' + SPK + '</span>' +
+        '<span><b>Toque para ouvir em ' + rateLabel(item.rate) + '</b>' +
+        '<span>Vale ' + xpForSpeed(item.rate) + ' XP · sem ver o texto</span></span></button>' +
+      '<div class="listen-row" style="margin-top:12px">' +
+        '<button type="button" class="listen slow" data-say="' + esc(item.en) + '" data-rate="0.75">' + SPK + ' Ouvir pausado, trecho por trecho</button></div>' +
+      '<div class="options">' + item.options.map(function(opt, i){
+          return '<button type="button" class="opt" data-daily-opt="' + i + '">' +
+            '<span class="letter">' + "ABCD"[i] + '</span><span>' + esc(opt) + '</span></button>';
+        }).join("") + '</div>' +
+      '<div class="feedback" id="daily-feedback" aria-live="polite"></div>';
+  }else{ /* phrase */
+    body = '<div class="flash">' +
+      '<span class="cat-chip' + (item.cat === "entrevista" ? " interview" : "") + '">' +
+        (item.cat === "entrevista" ? "🎤 Entrevista" : "💬 Daily") + '</span>' +
+      '<div style="margin-top:14px"><button type="button" class="fword" data-say="' + esc(item.en) + '" data-rate="0.75" title="Toque para ouvir pausado">' + esc(item.en) + '</button></div>' +
+      '<div class="pt" style="font-size:1.1rem;font-weight:900;color:#7be8ae;margin-top:8px">' + esc(item.pt) + '</div>' +
+      '<div class="fphon">/' + esc(item.phon) + '/</div>' +
+      '<div style="margin-top:14px;display:flex;justify-content:center">' + listenRowHtml(item.en, 5) + '</div>' +
+      '<p class="use-tip" style="margin-top:14px"><b>Quando usar:</b> ' + esc(item.use) + '</p>' +
+      '<p class="qsub">Ouça pausado e repita em voz alta 2 vezes, no mesmo ritmo.</p>' +
+      '<div class="grade-row">' +
+        '<button type="button" class="btn ghost" id="daily-skip">Pular</button>' +
+        '<button type="button" class="btn" id="daily-repeated">✓ Repeti em voz alta (+5 XP)</button>' +
+      '</div></div>';
+  }
+
+  document.getElementById("screen-daily").innerHTML =
+    '<div class="session-head">' +
+      '<button type="button" class="quit" id="daily-quit" aria-label="Sair da revisão do dia">✕</button>' +
+      '<span class="timer-pill' + (s.secondsLeft <= 60 ? " low" : "") + '" id="daily-timer">⏱️ ' + formatClock(s.secondsLeft) + '</span>' +
+      '<button type="button" class="listen" id="daily-pause">' + (s.paused ? "▶ Continuar" : "⏸ Pausar") + '</button>' +
+      '<span class="chip">Item ' + (s.idx+1) + ' de ' + s.items.length + ' · +' + s.xp + ' XP</span>' +
+    '</div>' +
+    '<div class="progress" style="margin-top:14px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="qtype">' + labels[item.kind] + '</div>' +
+    '<div id="daily-body"' + (s.paused ? ' class="paused-body"' : "") + '>' + body + '</div>';
+
+  document.getElementById("daily-quit").addEventListener("click", function(){
+    stopDailyTimer();
+    dailySession = null;
+    toast("Revisão interrompida. O XP já ganho está salvo; o dia marca como feito ao concluir os 20 itens.");
+    goMap();
+  });
+  document.getElementById("daily-pause").addEventListener("click", function(){
+    if(s.paused){
+      s.paused = false;
+      this.textContent = "⏸ Pausar";
+      var b = document.getElementById("daily-body");
+      if(b) b.classList.remove("paused-body");
+    }else{
+      pauseDaily(false);
+    }
+  });
+
+  if(item.kind === "flash"){
+    document.getElementById("daily-show").addEventListener("click", function(){
+      document.getElementById("daily-reveal").innerHTML =
+        '<div class="fback"><div class="pt">' + esc(item.pt) + '</div>' +
+        exampleButton(item.v, "margin-top:14px") +
+        codeButton(item.v, "margin-top:10px") + '</div>';
+      document.getElementById("daily-grade").innerHTML =
+        '<button type="button" class="btn red" id="daily-no">↩ Ainda não sei</button>' +
+        '<button type="button" class="btn" id="daily-yes">✓ Eu sei (+5 XP)</button>';
+      document.getElementById("daily-yes").addEventListener("click", function(){
+        bumpBox(item.phaseId, item.en, 1);
+        state.totalAnswered++; state.totalCorrect++; s.correct++;
+        s.xp += 5; state.xp += 5;
+        soundOk(); renderStats(); advanceDaily();
+      });
+      document.getElementById("daily-no").addEventListener("click", function(){
+        bumpBox(item.phaseId, item.en, -5);
+        state.totalAnswered++;
+        soundNo(); renderStats();
+        toast("Sem problema: “" + item.en + "” volta nas próximas revisões.");
+        advanceDaily();
+      });
+    });
+  }else if(item.kind === "dlisten"){
+    document.querySelectorAll("[data-daily-opt]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(s.answered) return;
+        s.answered = true;
+        var chosen = Number(btn.getAttribute("data-daily-opt"));
+        var ok = chosen === item.answer;
+        document.querySelectorAll("[data-daily-opt]").forEach(function(b){
+          b.disabled = true;
+          var i = Number(b.getAttribute("data-daily-opt"));
+          if(i === item.answer) b.classList.add("correct");
+          else if(i === chosen) b.classList.add("wrong");
+        });
+        state.totalAnswered++;
+        var gained = 0;
+        if(ok){
+          state.totalCorrect++; s.correct++;
+          gained = xpForSpeed(item.rate);
+          s.xp += gained; state.xp += gained;
+          if(item.rate > state.listenBestSpeed) state.listenBestSpeed = item.rate;
+          if(item.vocabEn) bumpBox(item.phaseId, item.vocabEn, 1);
+          soundOk();
+        }else{
+          if(item.vocabEn) bumpBox(item.phaseId, item.vocabEn, -5);
+          soundNo();
+        }
+        renderStats();
+        speak(item.en, 0.75); /* repete pausado para fixar */
+        var fb = document.getElementById("daily-feedback");
+        fb.className = "feedback show " + (ok ? "ok" : "no");
+        fb.innerHTML =
+          '<h3>' + (ok ? "✓ Correto em " + rateLabel(item.rate) + "! +" + gained + " XP" : "✗ Não foi dessa vez") + '</h3>' +
+          '<p><strong>' + esc(item.en) + '</strong> <span style="color:var(--yellow)">/' + esc(item.phon) + '/</span>' +
+            translationLine(item.pt) + '</p>' +
+          '<button type="button" class="btn" id="daily-next">Continuar →</button>';
+        document.getElementById("daily-next").addEventListener("click", advanceDaily);
+        fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+      });
+    });
+  }else{
+    document.getElementById("daily-repeated").addEventListener("click", function(){
+      s.xp += 5; state.xp += 5;
+      soundOk(); renderStats(); advanceDaily();
+    });
+    document.getElementById("daily-skip").addEventListener("click", advanceDaily);
+  }
+}
+function finishDaily(timeout){
+  var s = dailySession;
+  if(!s || s.finished) return;
+  s.finished = true;
+  stopDailyTimer();
+  var doneItems = Math.min(s.idx, s.items.length);
+  var alreadyDone = state.dailyDoneDate === todayKey();
+  state.dailyDoneDate = todayKey();
+  state.dailySessions++;
+  renderStats(); /* salva o dia feito e atualiza os selos */
+  var usedSecs = 600 - Math.max(0, s.secondsLeft);
+  document.getElementById("screen-daily").innerHTML =
+    '<button type="button" class="back" id="daily-back">← Voltar ao mapa</button>' +
+    '<div class="result"><div class="big-stars">' + (timeout ? "★" : "★★★") + '</div>' +
+    '<h2>' + (timeout ? "Tempo de 10 minutos cumprido! ⏱️" : "Revisão do dia concluída! 🎉") + '</h2>' +
+    '<p>' + (timeout
+      ? "Você estudou os 10 minutos de hoje (" + doneItems + " de " + s.items.length + " itens). Amanhã o conjunto gira e as palavras fracas voltam."
+      : "Você terminou os " + s.items.length + " itens em " + formatClock(usedSecs) + ". " +
+        (alreadyDone ? "Dia já estava marcado — fixação extra conta em dobro na memória." : "Dia marcado como feito: volte amanhã para manter a sequência.")) +
+    '</p>' +
+    '<div class="result-stats">' +
+      '<div class="rstat"><b>+' + s.xp + ' XP</b><span>NESTA REVISÃO</span></div>' +
+      '<div class="rstat"><b>' + s.correct + ' ✓</b><span>ACERTOS (PALAVRA + ESCUTA)</span></div>' +
+      '<div class="rstat"><b>' + (state.dayStreak > 0 ? "🔥 " + state.dayStreak : "—") + '</b><span>DIAS SEGUIDOS</span></div>' +
+    '</div>' +
+    '<div class="cta-row"><button type="button" class="btn" id="daily-listen">🎧 Treinar escuta com velocidade</button>' +
+    '<button type="button" class="btn ghost" id="daily-phrases">💬 Ver frases de daily &amp; entrevista</button></div>' +
+    '<div class="cta-row"><button type="button" class="btn ghost" id="daily-map">Voltar ao mapa</button></div></div>';
+  beep([660, 880, 1100]);
+  dailySession = null;
+  document.getElementById("daily-back").addEventListener("click", goMap);
+  document.getElementById("daily-map").addEventListener("click", goMap);
+  document.getElementById("daily-listen").addEventListener("click", startListen);
+  document.getElementById("daily-phrases").addEventListener("click", function(){ renderPhrases(); });
+  showScreen("screen-daily");
+}
+
+/* =====================================================================
    TREINO DE PRONÚNCIA — reconhecimento de voz (Bublo/Lexora)
    ===================================================================== */
 function normalizeSpeech(s){
@@ -1799,7 +2640,7 @@ function checkPronunciation(target, phaseId, btn){
       toast("🎉 Pronúncia reconhecida: “" + heard[0] + "” (+5 XP)");
     }else{
       soundNo();
-      toast("Ouvi “" + heard[0] + "”. O alvo é “" + target + "” — ouça devagar e tente de novo.");
+      toast("Ouvi “" + heard[0] + "”. O alvo é “" + target + "” — ouça no modo pausado e tente de novo.");
       speak(target, 0.75);
     }
   };
@@ -1830,6 +2671,9 @@ document.addEventListener("click", function(ev){
   speak(el.getAttribute("data-say"), rate ? parseFloat(rate) : undefined);
 });
 document.getElementById("btn-review").addEventListener("click", startReview);
+document.getElementById("btn-daily").addEventListener("click", startDaily);
+document.getElementById("btn-listen").addEventListener("click", startListen);
+document.getElementById("btn-phrases").addEventListener("click", function(){ renderPhrases(); });
 
 var btnNormal = document.getElementById("speed-normal");
 var btnSlow = document.getElementById("speed-slow");
@@ -1840,7 +2684,7 @@ function setSpeed(v, silent){
   btnNormal.setAttribute("aria-pressed", v === 1 ? "true" : "false");
   btnSlow.setAttribute("aria-pressed", v === 0.75 ? "true" : "false");
   saveProgress(); /* a velocidade preferida também fica salva */
-  if(!silent) speak(v === 1 ? "Normal speed." : "Slow speed.", v);
+  if(!silent) speak(v === 1 ? "Normal speed." : "Paused speed. Listen, and repeat after me.", v);
 }
 btnNormal.addEventListener("click", function(){ setSpeed(1); });
 btnSlow.addEventListener("click", function(){ setSpeed(0.75); });
@@ -1868,6 +2712,8 @@ document.getElementById("btn-reset").addEventListener("click", function(){
   state.mastery = {}; state.spoken = {}; state.attempts = {};
   state.totalAnswered = 0; state.totalCorrect = 0;
   state.xpToday = 0; state.xpDate = ""; state.dayStreak = 0; state.lastStudyDate = "";
+  state.dailyDoneDate = ""; state.dailySessions = 0; state.listenBestSpeed = 0;
+  stopDailyTimer(); dailySession = null; listenSession = null;
   lastKnownXp = 0;
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){ /* segue e salva o zero abaixo */ }
   renderStats(); renderMap();
@@ -1923,7 +2769,7 @@ btnInstall.addEventListener("click", function(){
    assets/, registra nesse escopo mesmo. Falha aqui nunca quebra o jogo. */
 if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js")
+    navigator.serviceWorker.register("sw.js", { scope: "./" })
       .catch(function(){ return navigator.serviceWorker.register("sw.js"); })
       .catch(function(){ /* sem service worker: manifesto + atalho continuam valendo */ });
   });
@@ -1932,7 +2778,10 @@ if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
 /* Salva também ao sair/trocar de app, por segurança */
 window.addEventListener("pagehide", saveProgress);
 document.addEventListener("visibilitychange", function(){
-  if(document.visibilityState === "hidden") saveProgress();
+  if(document.visibilityState === "hidden"){
+    pauseDaily(true); /* o timer de 10 min não corre com o app em segundo plano */
+    saveProgress();
+  }
 });
 
 /* Início: restaura o progresso salvo neste aparelho, se houver */

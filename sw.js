@@ -3,7 +3,7 @@
    Cache do app para abertura rápida/offline quando o navegador permite
    o escopo da página. Navegação é network-first: atualização nova
    sempre entra; o cache só segura a abertura sem internet. */
-var CACHE = "dataeng-quest-v2";
+var CACHE = "dataeng-quest-v3";
 
 function appRoot() {
   /* O SW mora em assets/; a página fica um nível acima. Se um dia ele
